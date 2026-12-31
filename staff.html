@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>શાળા સ્ટાફ ડેશબોર્ડ - કસોટી અને વિદ્યાર્થી મેનેજમેન્ટ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #2563eb;
+            --accent: #0d9488;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --danger: #dc2626;
+            --success: #059669;
+            --warning: #d97706;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Noto Sans Gujarati', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 14px;
+        }
+
+        /* ==================== લૉગિન સ્ક્રીન ==================== */
+        #staffLoginWrap {
+            min-height: calc(100vh - 28px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 430px;
+            background: var(--card);
+            border-radius: 22px;
+            padding: 30px 26px;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+            border: 1.5px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 6px;
+            background: linear-gradient(90deg, #1e3a8a, #2563eb, #0d9488);
+        }
+        .login-icon {
+            width: 64px; height: 64px;
+            margin: 0 auto 12px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: #ffffff;
+            font-size: 28px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+        .login-card h1 {
+            text-align: center;
+            font-size: 21px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+        .login-sub {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted);
+            margin: 4px 0 20px;
+        }
+        .form-group { margin-bottom: 14px; }
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 800;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        .input-wrap { position: relative; }
+        .form-input, .form-select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--text);
+            background: #f8fafc;
+            outline: none;
+            transition: all 0.2s;
+        }
+        .form-input:focus, .form-select:focus {
+            border-color: var(--primary-light);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        }
+        .eye-btn {
+            position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+            background: none; border: none; color: var(--muted); cursor: pointer; font-size: 16px;
+        }
+        .btn-primary {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+            transition: transform 0.15s;
+        }
+        .btn-primary:hover { transform: translateY(-1px); }
+        .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; }
+        .msg-box {
+            margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+            font-size: 13px; font-weight: 700; text-align: center; display: none;
+        }
+        .msg-box.err { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; display: block; }
+        .msg-box.ok { background: #dcfce7; color: #15803d; border: 1px solid #86efac; display: block; }
+        .back-student-link {
+            display: block; text-align: center; margin-top: 16px;
+            font-size: 13px; font-weight: 700; color: var(--primary-light); text-decoration: none;
+        }
+
+        /* ==================== મુખ્ય સ્ટાફ ડેશબોર્ડ ==================== */
+        #staffDashboard {
+            display: none;
+            max-width: 1320px;
+            margin: 0 auto;
+        }
+        .topbar {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: 18px;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+            margin-bottom: 16px;
+        }
+        .brand-box { display: flex; align-items: center; gap: 12px; }
+        .brand-icon {
+            width: 46px; height: 46px; border-radius: 13px;
+            background: linear-gradient(135deg, #1e3a8a, #0d9488);
+            color: #fff; font-size: 20px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .brand-box h1 { font-size: 19px; font-weight: 900; color: var(--primary); }
+        .brand-box p { font-size: 12px; font-weight: 700; color: var(--muted); }
+        .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .staff-badge {
+            background: #eff6ff; color: var(--primary); border: 1.5px solid #bfdbfe;
+            padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+        }
+        .btn-sm {
+            padding: 8px 14px; border-radius: 10px; font-family: inherit;
+            font-size: 12.5px; font-weight: 800; cursor: pointer;
+            border: 1.5px solid var(--border); background: #f8fafc; color: var(--text);
+            display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-sm:hover { border-color: var(--primary-light); color: var(--primary-light); }
+        .btn-danger-sm { background: #fee2e2; color: #dc2626; border-color: #fca5a5; }
+        .btn-danger-sm:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
+        .btn-success-sm { background: #dcfce7; color: #15803d; border-color: #86efac; }
+        .btn-success-sm:hover { background: #059669; color: #fff; border-color: #059669; }
+        .btn-warn-sm { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+
+        /* નેવિગેશન ટેબ */
+        .nav-tabs {
+            display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;
+        }
+        .nav-tab-btn {
+            flex: 1 1 170px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border);
+            background: var(--card);
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: all 0.2s;
+        }
+        .nav-tab-btn:hover { border-color: #93c5fd; color: var(--primary-light); }
+        .nav-tab-btn.active {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+        }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        /* KPI કાર્ડ્સ */
+        .kpi-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px;
+        }
+        .kpi-card {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+            display: flex; align-items: center; gap: 14px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+        .kpi-icon {
+            width: 52px; height: 52px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; color: #fff; flex-shrink: 0;
+        }
+        .ki-1 { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+        .ki-2 { background: linear-gradient(135deg, #0d9488, #10b981); }
+        .ki-3 { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
+        .ki-4 { background: linear-gradient(135deg, #d97706, #f59e0b); }
+        .kpi-lbl { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+        .kpi-val { font-size: 25px; font-weight: 900; color: var(--text); margin-top: 2px; }
+
+        /* કાર્ડ અને લેઆઉટ */
+        .two-col { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin-bottom: 18px; }
+        .card {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+            margin-bottom: 16px;
+        }
+        .card-header {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 10px;
+            padding-bottom: 12px; margin-bottom: 14px;
+            border-bottom: 1.5px solid var(--border);
+        }
+        .card-title {
+            font-size: 16px; font-weight: 900; color: var(--primary);
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        /* કોમન પાસવર્ડ બાર */
+        .pwd-bar {
+            display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+            background: #eff6ff; border: 1.5px solid #bfdbfe;
+            border-radius: 14px; padding: 12px 16px;
+        }
+        .pwd-bar input {
+            padding: 8px 12px; border-radius: 10px; border: 1.5px solid #93c5fd;
+            font-family: inherit; font-size: 14px; font-weight: 800; width: 170px;
+        }
+
+        /* ફિલ્ટર ટૂલબાર */
+        .toolbar {
+            display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center;
+        }
+        .toolbar .form-input { flex: 1 1 220px; }
+        .toolbar .form-select { flex: 0 1 190px; }
+
+        /* કોષ્ટક */
+        .table-wrap {
+            width: 100%; overflow-x: auto;
+            border: 1.5px solid var(--border); border-radius: 14px;
+        }
+        table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 13px; }
+        th {
+            background: #1e3a8a; color: #ffffff;
+            padding: 11px 10px; font-weight: 800; text-align: center; white-space: nowrap;
+        }
+        td {
+            padding: 10px; border-top: 1px solid var(--border);
+            text-align: center; font-weight: 600; vertical-align: middle;
+        }
+        tbody tr:nth-child(even) { background: #f8fafc; }
+        tbody tr:hover { background: #eff6ff; }
+        .td-left { text-align: left; }
+
+        .pill {
+            display: inline-block; padding: 3px 10px; border-radius: 999px;
+            font-size: 11.5px; font-weight: 800; white-space: nowrap;
+        }
+        .pill-green { background: #dcfce7; color: #15803d; }
+        .pill-red { background: #fee2e2; color: #b91c1c; }
+        .pill-blue { background: #dbeafe; color: #1d4ed8; }
+        .pill-amber { background: #fef3c7; color: #b45309; }
+        .pill-gray { background: #e2e8f0; color: #475569; }
+
+        /* નવી કસોટી ઉમેરવાનું ફોર્મ */
+        .add-test-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+        }
+        .full-col { grid-column: 1 / -1; }
+
+        /* ટોપ ૫ યાદી */
+        .top-item {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 10px 12px; border-radius: 12px; background: #f8fafc;
+            border: 1px solid var(--border); margin-bottom: 8px;
+        }
+        .top-left { display: flex; align-items: center; gap: 10px; }
+        .rank-num {
+            width: 28px; height: 28px; border-radius: 8px;
+            background: #fef08a; color: #854d0e; font-weight: 900; font-size: 13px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .empty-msg { text-align: center; padding: 26px; color: var(--muted); font-weight: 700; }
+
+        @media (max-width: 960px) {
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .two-col { grid-template-columns: 1fr; }
+            .add-test-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 560px) {
+            .kpi-grid { grid-template-columns: 1fr; }
+            .add-test-grid { grid-template-columns: 1fr; }
+            .topbar { padding: 12px; }
+        }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .topbar-actions, .nav-tabs, .toolbar, .pwd-bar, #staffLoginWrap, .no-print { display: none !important; }
+            .card { box-shadow: none; border: 1px solid #cbd5e1; }
+            table { min-width: 100%; }
+            th { background: #1e3a8a !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== ૧. સ્ટાફ લૉગિન સ્ક્રીન ==================== -->
+<div id="staffLoginWrap">
+    <div class="login-card">
+        <div class="login-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+        <h1>શાળા સ્ટાફ લૉગિન</h1>
+        <p class="login-sub">વિદ્યાર્થીઓ અને કસોટી મેનેજમેન્ટ પેનલ</p>
+
+        <div class="form-group">
+            <label class="form-label" for="staffUser">👤 યુઝરનેમ:</label>
+            <input type="text" id="staffUser" class="form-input" placeholder="દા.ત. admin">
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="staffPass">🔒 પાસવર્ડ:</label>
+            <div class="input-wrap">
+                <input type="password" id="staffPass" class="form-input" placeholder="સ્ટાફ પાસવર્ડ લખો...">
+                <button type="button" class="eye-btn" onclick="toggleStaffPass()"><i id="sEyeIcon" class="fa-regular fa-eye"></i></button>
+            </div>
+        </div>
+        <button type="button" id="btnStaffLogin" class="btn-primary" onclick="handleStaffLogin()">
+            <i class="fa-solid fa-right-to-bracket"></i> સ્ટાફ પેનલમાં પ્રવેશ કરો
+        </button>
+        <div id="staffLoginMsg" class="msg-box"></div>
+        <a href="index.html" class="back-student-link">← વિદ્યાર્થી લૉગિન પેજ પર જાઓ</a>
+    </div>
+</div>
+
+<!-- ==================== ૨. સ્ટાફ ડેશબોર્ડ ==================== -->
+<div id="staffDashboard">
+    <header class="topbar">
+        <div class="brand-box">
+            <div class="brand-icon"><i class="fa-solid fa-school"></i></div>
+            <div>
+                <h1>શાળા સ્ટાફ ડેશબોર્ડ</h1>
+                <p>કસોટી અને વિદ્યાર્થી સંચાલન કેન્દ્ર</p>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <span class="staff-badge" id="staffNameBadge">👨‍🏫 શિક્ષક</span>
+            <button type="button" class="btn-sm" onclick="loadStaffData()"><i class="fa-solid fa-rotate"></i> રિફ્રેશ</button>
+            <a href="index.html" class="btn-sm"><i class="fa-solid fa-graduation-cap"></i> વિદ્યાર્થી પોર્ટલ</a>
+            <button type="button" class="btn-sm btn-danger-sm" onclick="staffLogout()"><i class="fa-solid fa-right-from-bracket"></i> લૉગ આઉટ</button>
+        </div>
+    </header>
+
+    <nav class="nav-tabs">
+        <button type="button" id="tabBtnOverview" class="nav-tab-btn active" onclick="switchTab('overview')">
+            <i class="fa-solid fa-chart-pie"></i> સારાંશ (Overview)
+        </button>
+        <button type="button" id="tabBtnStudents" class="nav-tab-btn" onclick="switchTab('students')">
+            <i class="fa-solid fa-users"></i> વિદ્યાર્થીઓ (<span id="cntStudents">0</span>)
+        </button>
+        <button type="button" id="tabBtnResults" class="nav-tab-btn" onclick="switchTab('results')">
+            <i class="fa-solid fa-trophy"></i> પરિણામ પત્રક (<span id="cntResults">0</span>)
+        </button>
+        <button type="button" id="tabBtnTests" class="nav-tab-btn" onclick="switchTab('tests')">
+            <i class="fa-solid fa-file-pen"></i> કસોટી મેનેજમેન્ટ (<span id="cntTests">0</span>)
+        </button>
+    </nav>
+
+    <!-- ટેબ ૧: સારાંશ -->
+    <section id="panelOverview" class="tab-panel active">
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon ki-1"><i class="fa-solid fa-user-graduate"></i></div>
+                <div><div class="kpi-lbl">કુલ નોંધાયેલ વિદ્યાર્થીઓ</div><div class="kpi-val" id="kpiStudents">0</div></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon ki-2"><i class="fa-solid fa-list-check"></i></div>
+                <div><div class="kpi-lbl">સક્રિય (Active) કસોટીઓ</div><div class="kpi-val" id="kpiActiveTests">0</div></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon ki-3"><i class="fa-solid fa-clipboard-check"></i></div>
+                <div><div class="kpi-lbl">કુલ આપેલ કસોટીઓ</div><div class="kpi-val" id="kpiAttempts">0</div></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon ki-4"><i class="fa-solid fa-star"></i></div>
+                <div><div class="kpi-lbl">શાળાની સરેરાશ ટકાવારી</div><div class="kpi-val" id="kpiAvg">0%</div></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="pwd-bar">
+                <span style="font-size:13.5px; font-weight:800; color:#1e3a8a;">
+                    <i class="fa-solid fa-key"></i> વિદ્યાર્થીઓનો કોમન પાસવર્ડ:
+                </span>
+                <input type="text" id="commonPassInput" placeholder="દા.ત. 1234">
+                <button type="button" class="btn-sm btn-success-sm" onclick="saveCommonPassword()">
+                    <i class="fa-solid fa-floppy-disk"></i> પાસવર્ડ અપડેટ કરો
+                </button>
+                <span id="commonPassStatus" style="font-size:12.5px; font-weight:800; color:#059669;"></span>
+            </div>
+        </div>
+
+        <div class="two-col">
+            <div class="card" style="margin-bottom:0;">
+                <div class="card-header">
+                    <div class="card-title"><i class="fa-solid fa-chart-column"></i> ધોરણ મુજબ સરેરાશ ટકાવારી</div>
+                </div>
+                <div style="height:250px; position:relative;">
+                    <canvas id="stdChart"></canvas>
+                </div>
+            </div>
+            <div class="card" style="margin-bottom:0;">
+                <div class="card-header">
+                    <div class="card-title"><i class="fa-solid fa-medal" style="color:#d97706;"></i> ટૉપ ૫ વિદ્યાર્થીઓ</div>
+                </div>
+                <div id="topPerformersList">
+                    <div class="empty-msg">ડેટા લોડ થઈ રહ્યો છે...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ટેબ ૨: વિદ્યાર્થી મેનેજમેન્ટ -->
+    <section id="panelStudents" class="tab-panel">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title"><i class="fa-solid fa-users"></i> નોંધાયેલ વિદ્યાર્થીઓની યાદી</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn-sm btn-success-sm" onclick="exportStudentsCSV()">
+                        <i class="fa-solid fa-file-csv"></i> Excel (CSV) ડાઉનલોડ
+                    </button>
+                </div>
+            </div>
+            <div class="toolbar">
+                <input type="text" id="stuSearch" class="form-input" placeholder="વિદ્યાર્થીનું નામ, શાળા કે ગામ શોધો..." oninput="renderStudentsTable()">
+                <select id="stuStdFilter" class="form-select" onchange="renderStudentsTable()">
+                    <option value="ALL">બધા ધોરણ</option>
+                    <option value="ધોરણ ૧">ધોરણ ૧</option><option value="ધોરણ ૨">ધોરણ ૨</option>
+                    <option value="ધોરણ ૩">ધોરણ ૩</option><option value="ધોરણ ૪">ધોરણ ૪</option>
+                    <option value="ધોરણ ૫">ધોરણ ૫</option><option value="ધોરણ ૬">ધોરણ ૬</option>
+                    <option value="ધોરણ ૭">ધોરણ ૭</option><option value="ધોરણ ૮">ધોરણ ૮</option>
+                </select>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ક્રમ</th>
+                            <th>વિદ્યાર્થીનું નામ</th>
+                            <th>ધોરણ</th>
+                            <th>શાળા / ગામ</th>
+                            <th>આપેલ કસોટી</th>
+                            <th>સરેરાશ %</th>
+                            <th>પાસવર્ડ</th>
+                            <th class="no-print">મેનેજ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTbody">
+                        <tr><td colspan="8" class="empty-msg">લોડ થઈ રહ્યું છે...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ટેબ ૩: પરિણામ પત્રક -->
+    <section id="panelResults" class="tab-panel">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title"><i class="fa-solid fa-trophy"></i> તમામ વિદ્યાર્થીઓનું પરિણામ પત્રક</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn-sm btn-success-sm" onclick="exportResultsCSV()">
+                        <i class="fa-solid fa-file-csv"></i> Excel (CSV) ડાઉનલોડ
+                    </button>
+                    <button type="button" class="btn-sm" onclick="window.print()">
+                        <i class="fa-solid fa-print"></i> પ્રિન્ટ / PDF
+                    </button>
+                </div>
+            </div>
+            <div class="toolbar">
+                <input type="text" id="resSearch" class="form-input" placeholder="વિદ્યાર્થી અથવા કસોટીનું નામ શોધો..." oninput="renderResultsTable()">
+                <select id="resStdFilter" class="form-select" onchange="renderResultsTable()">
+                    <option value="ALL">બધા ધોરણ</option>
+                    <option value="ધોરણ ૧">ધોરણ ૧</option><option value="ધોરણ ૨">ધોરણ ૨</option>
+                    <option value="ધોરણ ૩">ધોરણ ૩</option><option value="ધોરણ ૪">ધોરણ ૪</option>
+                    <option value="ધોરણ ૫">ધોરણ ૫</option><option value="ધોરણ ૬">ધોરણ ૬</option>
+                    <option value="ધોરણ ૭">ધોરણ ૭</option><option value="ધોરણ ૮">ધોરણ ૮</option>
+                </select>
+                <select id="resTestFilter" class="form-select" onchange="renderResultsTable()">
+                    <option value="ALL">બધી કસોટીઓ</option>
+                </select>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ક્રમ</th>
+                            <th>તારીખ</th>
+                            <th>વિદ્યાર્થીનું નામ</th>
+                            <th>ધોરણ</th>
+                            <th>વિષય</th>
+                            <th>કસોટીનું નામ</th>
+                            <th>ગુણ</th>
+                            <th>ટકાવારી</th>
+                            <th>સમય</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTbody">
+                        <tr><td colspan="9" class="empty-msg">લોડ થઈ રહ્યું છે...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ટેબ ૪: કસોટી મેનેજમેન્ટ -->
+    <section id="panelTests" class="tab-panel">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title"><i class="fa-solid fa-plus-circle" style="color:#059669;"></i> નવી કસોટી ઉમેરો</div>
+            </div>
+            <div class="add-test-grid">
+                <div>
+                    <label class="form-label">ટેસ્ટ ID (દા.ત. GK41):</label>
+                    <input type="text" id="newTestId" class="form-input" placeholder="GK41">
+                </div>
+                <div>
+                    <label class="form-label">ધોરણ:</label>
+                    <select id="newTestStd" class="form-select">
+                        <option value="બધા ધોરણ">બધા ધોરણ</option>
+                        <option value="ધોરણ ૧">ધોરણ ૧</option><option value="ધોરણ ૨">ધોરણ ૨</option>
+                        <option value="ધોરણ ૩">ધોરણ ૩</option><option value="ધોરણ ૪">ધોરણ ૪</option>
+                        <option value="ધોરણ ૫">ધોરણ ૫</option><option value="ધોરણ ૬">ધોરણ ૬</option>
+                        <option value="ધોરણ ૭">ધોરણ ૭</option><option value="ધોરણ ૮">ધોરણ ૮</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">વિષય:</label>
+                    <input type="text" id="newTestSub" class="form-input" placeholder="દા.ત. સામાન્ય જ્ઞાન / ગણિત">
+                </div>
+                <div>
+                    <label class="form-label">કસોટીનું નામ:</label>
+                    <input type="text" id="newTestTitle" class="form-input" placeholder="દા.ત. ગુજરાતી વ્યાકરણ કસોટી ૧">
+                </div>
+                <div>
+                    <label class="form-label">કુલ પ્રશ્નો:</label>
+                    <input type="number" id="newTestQ" class="form-input" value="25">
+                </div>
+                <div>
+                    <label class="form-label">સ્થિતિ:</label>
+                    <select id="newTestStatus" class="form-select">
+                        <option value="Active">Active (બાળકોને દેખાય)</option>
+                        <option value="Inactive">Inactive (છુપાવેલ)</option>
+                    </select>
+                </div>
+                <div class="full-col">
+                    <label class="form-label">કસોટી લિન્ક (URL):</label>
+                    <input type="url" id="newTestUrl" class="form-input" placeholder="https://prischdhd.github.io/our-portal/gk.html?set=1">
+                </div>
+                <div class="full-col" style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                    <button type="button" id="btnAddTest" class="btn-primary" style="width:auto; padding:11px 22px;" onclick="handleAddTest()">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> ગૂગલ શીટમાં કસોટી ઉમેરો
+                    </button>
+                    <span id="addTestMsg" style="font-size:13px; font-weight:800;"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title"><i class="fa-solid fa-list-ul"></i> અપલોડ કરેલ તમામ કસોટીઓ</div>
+                <input type="text" id="testSearch" class="form-input" style="max-width:280px;" placeholder="કસોટી શોધો..." oninput="renderTestsTable()">
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>તારીખ</th>
+                            <th>ધોરણ</th>
+                            <th>વિષય</th>
+                            <th>કસોટીનું નામ</th>
+                            <th>પ્રશ્નો</th>
+                            <th>સ્થિતિ</th>
+                            <th>એક્શન</th>
+                        </tr>
+                    </thead>
+                    <tbody id="testsTbody">
+                        <tr><td colspan="8" class="empty-msg">લોડ થઈ રહ્યું છે...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxgW8v28rqJ_EdafPyEjoevE7DBMAz2NwHhyr-77c8vpf1ZpuSvegniYnh0G5oFIwU/exec";
+var staffUserObj = null;
+var gStudents = [];
+var gTests = [];
+var gResults = [];
+var gCommonPass = "1234";
+var stdChartInst = null;
+var lastExportStudents = [];
+var lastExportResults = [];
+
+function toggleStaffPass() {
+    var inp = document.getElementById("staffPass");
+    var icon = document.getElementById("sEyeIcon");
+    inp.type = (inp.type === "password") ? "text" : "password";
+    icon.className = (inp.type === "password") ? "fa-regular fa-eye" : "fa-regular fa-eye-slash";
+}
+
+function showLoginMsg(txt, isErr) {
+    var box = document.getElementById("staffLoginMsg");
+    box.innerText = txt;
+    box.className = "msg-box " + (isErr ? "err" : "ok");
+}
+
+function handleStaffLogin() {
+    var u = document.getElementById("staffUser").value.trim();
+    var p = document.getElementById("staffPass").value.trim();
+    var btn = document.getElementById("btnStaffLogin");
+    if (!u || !p) { showLoginMsg("યુઝરનેમ અને પાસવર્ડ બંને લખો.", true); return; }
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> તપાસ થઈ રહી છે...';
+    document.getElementById("staffLoginMsg").className = "msg-box";
+
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "staffLogin", username: u, password: p })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.success) {
+            localStorage.setItem("kids_portal_staff", JSON.stringify(data.staff));
+            openStaffDashboard(data.staff);
+        } else {
+            showLoginMsg((data && data.message) ? data.message : "યુઝરનેમ અથવા પાસવર્ડ ખોટો છે.", true);
+        }
+    })
+    .catch(function() { showLoginMsg("સર્વર સાથે કનેક્ટ ન થઈ શક્યું.", true); })
+    .finally(function() {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> સ્ટાફ પેનલમાં પ્રવેશ કરો';
+    });
+}
+
+function openStaffDashboard(staff) {
+    staffUserObj = staff;
+    document.getElementById("staffLoginWrap").style.display = "none";
+    document.getElementById("staffDashboard").style.display = "block";
+    document.getElementById("staffNameBadge").innerText = "👨‍🏫 " + (staff.name || staff.username) + " (" + (staff.designation || "શિક્ષક") + ")";
+    loadStaffData();
+}
+
+function staffLogout() {
+    localStorage.removeItem("kids_portal_staff");
+    staffUserObj = null;
+    document.getElementById("staffDashboard").style.display = "none";
+    document.getElementById("staffLoginWrap").style.display = "flex";
+    document.getElementById("staffPass").value = "";
+}
+
+function switchTab(tab) {
+    ["overview", "students", "results", "tests"].forEach(function(t) {
+        var cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById("panel" + cap).classList.toggle("active", t === tab);
+        document.getElementById("tabBtn" + cap).classList.toggle("active", t === tab);
+    });
+}
+
+function loadStaffData() {
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "getStaffData" })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (!data || !data.success) {
+            alert((data && data.message) ? data.message : "ડેટા લાવવામાં ભૂલ આવી.");
+            return;
+        }
+        gStudents = data.students || [];
+        gTests = data.tests || [];
+        gResults = data.results || [];
+        gCommonPass = data.commonPassword || "1234";
+
+        document.getElementById("commonPassInput").value = gCommonPass;
+        document.getElementById("cntStudents").innerText = gStudents.length;
+        document.getElementById("cntResults").innerText = gResults.length;
+        document.getElementById("cntTests").innerText = gTests.length;
+
+        populateResTestFilter();
+        renderOverview();
+        renderStudentsTable();
+        renderResultsTable();
+        renderTestsTable();
+    })
+    .catch(function() { alert("સર્વરમાંથી ડેટા લાવવામાં ભૂલ આવી."); });
+}
+
+function parsePct(v) {
+    var n = parseFloat(String(v || "0").replace("%", "").trim());
+    return isNaN(n) ? 0 : Math.round(n * 10) / 10;
+}
+
+function renderOverview() {
+    var activeTestsCount = gTests.filter(function(t) { return String(t.status || "").toLowerCase() === "active"; }).length;
+    var sumPct = 0;
+    gResults.forEach(function(r) { sumPct += parsePct(r.percentage); });
+    var avgSchool = gResults.length ? (sumPct / gResults.length).toFixed(1) : 0;
+
+    document.getElementById("kpiStudents").innerText = gStudents.length;
+    document.getElementById("kpiActiveTests").innerText = activeTestsCount;
+    document.getElementById("kpiAttempts").innerText = gResults.length;
+    document.getElementById("kpiAvg").innerText = avgSchool + "%";
+
+    // ધોરણ મુજબ સરેરાશ ટકાવારી ચાર્ટ
+    var stdMap = {};
+    gResults.forEach(function(r) {
+        var s = r.standard || "અન્ય";
+        if (!stdMap[s]) stdMap[s] = { sum: 0, cnt: 0 };
+        stdMap[s].sum += parsePct(r.percentage);
+        stdMap[s].cnt++;
+    });
+    var stdLabels = Object.keys(stdMap).sort();
+    var stdAvgs = stdLabels.map(function(k) { return Math.round((stdMap[k].sum / stdMap[k].cnt) * 10) / 10; });
+
+    if (stdChartInst) stdChartInst.destroy();
+    stdChartInst = new Chart(document.getElementById("stdChart"), {
+        type: "bar",
+        data: {
+            labels: stdLabels.length ? stdLabels : ["કોઈ ડેટા નથી"],
+            datasets: [{
+                label: "સરેરાશ ટકાવારી (%)",
+                data: stdAvgs.length ? stdAvgs : [0],
+                backgroundColor: "#2563eb",
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, max: 100 } },
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    // ટૉપ ૫ વિદ્યાર્થીઓ
+    var stuPerf = {};
+    gResults.forEach(function(r) {
+        var k = (r.fullName || "").trim();
+        if (!k) return;
+        if (!stuPerf[k]) stuPerf[k] = { name: k, std: r.standard || "", sum: 0, cnt: 0 };
+        stuPerf[k].sum += parsePct(r.percentage);
+        stuPerf[k].cnt++;
+    });
+    var ranked = Object.keys(stuPerf).map(function(k) {
+        var o = stuPerf[k];
+        return { name: o.name, std: o.std, cnt: o.cnt, avg: Math.round((o.sum / o.cnt) * 10) / 10 };
+    }).sort(function(a, b) { return b.avg - a.avg || b.cnt - a.cnt; }).slice(0, 5);
+
+    var topBox = document.getElementById("topPerformersList");
+    if (!ranked.length) {
+        topBox.innerHTML = '<div class="empty-msg">હજુ સુધી કોઈ પરિણામ નોંધાયું નથી.</div>';
+    } else {
+        topBox.innerHTML = ranked.map(function(st, i) {
+            return '<div class="top-item">' +
+                '<div class="top-left">' +
+                    '<div class="rank-num">' + (i + 1) + '</div>' +
+                    '<div><div style="font-weight:800; font-size:14px;">' + st.name + '</div>' +
+                    '<div style="font-size:11.5px; color:#64748b; font-weight:700;">' + st.std + ' • ' + st.cnt + ' કસોટી</div></div>' +
+                '</div>' +
+                '<span class="pill pill-green">' + st.avg + '%</span>' +
+            '</div>';
+        }).join("");
+    }
+}
+
+function renderStudentsTable() {
+    var q = document.getElementById("stuSearch").value.toLowerCase().trim();
+    var stdF = document.getElementById("stuStdFilter").value;
+
+    // વિદ્યાર્થી મુજબ પરિણામ ગણતરી
+    var perfByName = {};
+    gResults.forEach(function(r) {
+        var k = (r.fullName || "").toLowerCase().trim();
+        if (!perfByName[k]) perfByName[k] = { cnt: 0, sum: 0 };
+        perfByName[k].cnt++;
+        perfByName[k].sum += parsePct(r.percentage);
+    });
+
+    var filtered = gStudents.filter(function(s) {
+        if (stdF !== "ALL" && s.standard !== stdF) return false;
+        if (q) {
+            var hay = (s.fullName + " " + s.school + " " + s.village + " " + s.standard).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+    });
+
+    lastExportStudents = [];
+    var tbody = document.getElementById("studentsTbody");
+    if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="empty-msg">કોઈ વિદ્યાર્થી મળ્યો નથી.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = filtered.map(function(s, idx) {
+        var p = perfByName[(s.fullName || "").toLowerCase().trim()] || { cnt: 0, sum: 0 };
+        var avg = p.cnt ? (p.sum / p.cnt).toFixed(1) + "%" : "-";
+        var passBadge = s.customPassword
+            ? '<span class="pill pill-amber">🔑 ' + s.customPassword + '</span>'
+            : '<span class="pill pill-gray">કોમન (' + gCommonPass + ')</span>';
+
+        lastExportStudents.push([idx + 1, s.fullName, s.standard, s.school, s.village, p.cnt, avg, s.customPassword || gCommonPass]);
+
+        return '<tr>' +
+            '<td>' + (idx + 1) + '</td>' +
+            '<td class="td-left" style="font-weight:800; color:#1e3a8a;">' + (s.avatar || '🦁') + ' ' + s.fullName + '</td>' +
+            '<td><span class="pill pill-blue">' + s.standard + '</span></td>' +
+            '<td class="td-left">' + s.school + '<br><span style="font-size:11.5px; color:#64748b;">' + s.village + '</span></td>' +
+            '<td>' + p.cnt + '</td>' +
+            '<td><strong>' + avg + '</strong></td>' +
+            '<td>' + passBadge + '</td>' +
+            '<td class="no-print" style="white-space:nowrap;">' +
+                '<button type="button" class="btn-sm btn-warn-sm" onclick="changeStudentPass(' + s.rowIndex + ', \'' + escJs(s.fullName) + '\', \'' + escJs(s.customPassword || '') + '\')" title="પાસવર્ડ બદલો"><i class="fa-solid fa-key"></i></button> ' +
+                '<button type="button" class="btn-sm btn-danger-sm" onclick="deleteStudentRow(' + s.rowIndex + ', \'' + escJs(s.fullName) + '\')" title="વિદ્યાર્થી કાઢો"><i class="fa-solid fa-trash"></i></button>' +
+            '</td>' +
+        '</tr>';
+    }).join("");
+}
+
+function populateResTestFilter() {
+    var sel = document.getElementById("resTestFilter");
+    var titles = [];
+    gResults.forEach(function(r) {
+        if (r.title && titles.indexOf(r.title) === -1) titles.push(r.title);
+    });
+    sel.innerHTML = '<option value="ALL">બધી કસોટીઓ</option>' +
+        titles.map(function(t) { return '<option value="' + t.replace(/"/g, '&quot;') + '">' + t + '</option>'; }).join("");
+}
+
+function renderResultsTable() {
+    var q = document.getElementById("resSearch").value.toLowerCase().trim();
+    var stdF = document.getElementById("resStdFilter").value;
+    var testF = document.getElementById("resTestFilter").value;
+
+    var filtered = gResults.filter(function(r) {
+        if (stdF !== "ALL" && r.standard !== stdF) return false;
+        if (testF !== "ALL" && r.title !== testF) return false;
+        if (q) {
+            var hay = (r.fullName + " " + r.title + " " + r.subject + " " + r.testId).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+    }).slice().reverse();
+
+    lastExportResults = [];
+    var tbody = document.getElementById("resultsTbody");
+    if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="9" class="empty-msg">કોઈ પરિણામ મળ્યું નથી.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = filtered.map(function(r, idx) {
+        var pct = parsePct(r.percentage);
+        var cls = pct >= 75 ? "pill-green" : (pct >= 45 ? "pill-blue" : "pill-red");
+        lastExportResults.push([idx + 1, r.dateTime, r.fullName, r.standard, r.subject, r.title, r.score + "/" + r.totalMarks, pct + "%", r.timeTaken]);
+
+        return '<tr>' +
+            '<td>' + (idx + 1) + '</td>' +
+            '<td style="white-space:nowrap;">' + r.dateTime + '</td>' +
+            '<td class="td-left" style="font-weight:800; color:#1e3a8a;">' + r.fullName + '</td>' +
+            '<td>' + r.standard + '</td>' +
+            '<td>' + r.subject + '</td>' +
+            '<td class="td-left">' + r.title + '</td>' +
+            '<td>' + r.score + ' / ' + r.totalMarks + '</td>' +
+            '<td><span class="pill ' + cls + '">' + pct + '%</span></td>' +
+            '<td>' + r.timeTaken + '</td>' +
+        '</tr>';
+    }).join("");
+}
+
+function renderTestsTable() {
+    var q = document.getElementById("testSearch").value.toLowerCase().trim();
+    var filtered = gTests.filter(function(t) {
+        if (!q) return true;
+        return (t.testId + " " + t.title + " " + t.subject + " " + t.standard).toLowerCase().indexOf(q) !== -1;
+    });
+
+    var tbody = document.getElementById("testsTbody");
+    if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="empty-msg">કોઈ કસોટી ઉપલબ્ધ નથી.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = filtered.map(function(t) {
+        var isAct = String(t.status || "").toLowerCase() === "active";
+        var stPill = isAct ? '<span class="pill pill-green">Active</span>' : '<span class="pill pill-red">Inactive</span>';
+        var togLabel = isAct ? "બંધ કરો" : "ચાલુ કરો";
+        var togCls = isAct ? "btn-warn-sm" : "btn-success-sm";
+        var nextStatus = isAct ? "Inactive" : "Active";
+
+        return '<tr>' +
+            '<td><strong>' + t.testId + '</strong></td>' +
+            '<td style="white-space:nowrap;">' + t.uploadDate + '</td>' +
+            '<td>' + t.standard + '</td>' +
+            '<td>' + t.subject + '</td>' +
+            '<td class="td-left"><a href="' + t.url + '" target="_blank" style="color:#1e3a8a; font-weight:800; text-decoration:none;">' + t.title + ' <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:10px;"></i></a></td>' +
+            '<td>' + t.totalQuestions + '</td>' +
+            '<td>' + stPill + '</td>' +
+            '<td style="white-space:nowrap;">' +
+                '<button type="button" class="btn-sm ' + togCls + '" onclick="toggleTestStatus(' + t.rowIndex + ', \'' + nextStatus + '\')">' + togLabel + '</button> ' +
+                '<button type="button" class="btn-sm btn-danger-sm" onclick="deleteTestRow(' + t.rowIndex + ', \'' + escJs(t.title) + '\')"><i class="fa-solid fa-trash"></i></button>' +
+            '</td>' +
+        '</tr>';
+    }).join("");
+}
+
+function saveCommonPassword() {
+    var np = document.getElementById("commonPassInput").value.trim();
+    if (!np) { alert("કોમન પાસવર્ડ ખાલી ન રાખી શકાય."); return; }
+    var st = document.getElementById("commonPassStatus");
+    st.innerText = "સેવ થઈ રહ્યું છે...";
+
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "updateCommonPassword", password: np })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+        if (d && d.success) {
+            gCommonPass = np;
+            st.innerText = "✅ પાસવર્ડ અપડેટ થઈ ગયો!";
+            renderStudentsTable();
+            setTimeout(function() { st.innerText = ""; }, 3000);
+        } else { st.innerText = "❌ ભૂલ આવી."; }
+    });
+}
+
+function changeStudentPass(rowIndex, name, currentCustom) {
+    var val = prompt(name + " માટે નવો પાસવર્ડ લખો:\n(ખાલી મૂકીને OK દબાવશો તો ફરી કોમન પાસવર્ડ લાગુ પડશે)", currentCustom);
+    if (val === null) return;
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "updateStudentPassword", rowIndex: rowIndex, password: val.trim() })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+        if (d && d.success) { loadStaffData(); }
+        else { alert("પાસવર્ડ બદલી ન શકાયો."); }
+    });
+}
+
+function deleteStudentRow(rowIndex, name) {
+    if (!confirm("શું તમે '" + name + "' ને વિદ્યાર્થી યાદીમાંથી કાઢી નાખવા માંગો છો?")) return;
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "deleteStudent", rowIndex: rowIndex })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+        if (d && d.success) { loadStaffData(); }
+        else { alert("વિદ્યાર્થી કાઢવામાં ભૂલ આવી."); }
+    });
+}
+
+function handleAddTest() {
+    var testId = document.getElementById("newTestId").value.trim();
+    var standard = document.getElementById("newTestStd").value;
+    var subject = document.getElementById("newTestSub").value.trim();
+    var title = document.getElementById("newTestTitle").value.trim();
+    var totalQ = document.getElementById("newTestQ").value.trim();
+    var url = document.getElementById("newTestUrl").value.trim();
+    var status = document.getElementById("newTestStatus").value;
+    var msg = document.getElementById("addTestMsg");
+
+    if (!testId || !subject || !title || !url) {
+        msg.style.color = "#dc2626";
+        msg.innerText = "કૃપા કરીને ટેસ્ટ ID, વિષય, કસોટીનું નામ અને લિન્ક અવશ્ય ભરો.";
+        return;
+    }
+
+    var btn = document.getElementById("btnAddTest");
+    btn.disabled = true;
+    msg.style.color = "#2563eb";
+    msg.innerText = "કસોટી ઉમેરાઈ રહી છે...";
+
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+            action: "addTest", testId: testId, standard: standard,
+            subject: subject, title: title, totalQuestions: totalQ || "25",
+            url: url, status: status
+        })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+        if (d && d.success) {
+            msg.style.color = "#059669";
+            msg.innerText = "✅ નવી કસોટી સફળતાપૂર્વક ઉમેરાઈ ગઈ!";
+            document.getElementById("newTestId").value = "";
+            document.getElementById("newTestTitle").value = "";
+            document.getElementById("newTestUrl").value = "";
+            loadStaffData();
+        } else {
+            msg.style.color = "#dc2626";
+            msg.innerText = "❌ કસોટી ઉમેરવામાં ભૂલ આવી.";
+        }
+    })
+    .finally(function() { btn.disabled = false; });
+}
+
+function toggleTestStatus(rowIndex, newStatus) {
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "toggleTestStatus", rowIndex: rowIndex, status: newStatus })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+        if (d && d.success) loadStaffData();
+        else alert("સ્થિતિ બદલી ન શકાઈ.");
+    });
+}
+
+function deleteTestRow(rowIndex, title) {
+    if (!confirm("શું તમે '" + title + "' કસોટી કાઢી નાખવા માંગો છો?")) return;
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "deleteTest", rowIndex: rowIndex })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+        if (d && d.success) loadStaffData();
+        else alert("કસોટી કાઢવામાં ભૂલ આવી.");
+    });
+}
+
+function escJs(s) {
+    return String(s || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+}
+
+function downloadCSV(filename, headers, rows) {
+    if (!rows.length) { alert("ડાઉનલોડ કરવા માટે કોઈ ડેટા નથી."); return; }
+    var esc = function(v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
+    var lines = [headers.map(esc).join(",")];
+    rows.forEach(function(r) { lines.push(r.map(esc).join(",")); });
+    var blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}
+
+function exportStudentsCSV() {
+    downloadCSV("School_Students_List.csv",
+        ["ક્રમ", "વિદ્યાર્થીનું નામ", "ધોરણ", "શાળા", "ગામ", "આપેલ કસોટી", "સરેરાશ %", "પાસવર્ડ"],
+        lastExportStudents);
+}
+
+function exportResultsCSV() {
+    downloadCSV("School_Test_Results.csv",
+        ["ક્રમ", "તારીખ", "વિદ્યાર્થીનું નામ", "ધોરણ", "વિષય", "કસોટીનું નામ", "ગુણ", "ટકાવારી", "સમય"],
+        lastExportResults);
+}
+
+window.addEventListener("DOMContentLoaded", function() {
+    var saved = localStorage.getItem("kids_portal_staff");
+    if (saved) {
+        try { openStaffDashboard(JSON.parse(saved)); }
+        catch (e) { localStorage.removeItem("kids_portal_staff"); }
+    }
+    ["staffUser", "staffPass"].forEach(function(id) {
+        document.getElementById(id).addEventListener("keydown", function(e) {
+            if (e.key === "Enter") handleStaffLogin();
+        });
+    });
+});
+</script>
+</body>
+</html>
