@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>જાદુઈ ગણિત - બાળ આનંદ શાળા પોર્ટલ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-grad: linear-gradient(135deg, #38bdf8 0%, #818cf8 45%, #f472b6 100%);
+            --container-bg: #ffffff;
+            --card-bg: #ffffff;
+            --inner-box: #f8fafc;
+            --text-color: #0f172a;
+            --text-muted: #64748b;
+            --heading-color: #1e3a8a;
+            --border-color: #e2e8f0;
+            --shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+        }
+        body.dark-mode {
+            --bg-grad: #060913;
+            --container-bg: #0b1120;
+            --card-bg: #111a2e;
+            --inner-box: #17223b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --heading-color: #93c5fd;
+            --border-color: #1e293b;
+            --shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Noto Sans Gujarati', 'Shruti', 'Nirmala UI', sans-serif;
+            background: var(--bg-grad);
+            background-attachment: fixed;
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 12px;
+            display: flex;
+            justify-content: center;
+        }
+        .wrapper {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--container-bg);
+            border: 4px solid #fde047;
+            border-radius: 26px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        @media (max-width: 640px) {
+            body { padding: 6px; }
+            .wrapper { padding: 12px; border-radius: 18px; }
+        }
+
+        /* હેડર */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 3px dashed var(--border-color);
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand-icon {
+            width: 46px; height: 46px; border-radius: 14px;
+            background: linear-gradient(135deg, #7c3aed, #ec4899, #f59e0b);
+            display: flex; align-items: center; justify-content: center; font-size: 24px;
+        }
+        .brand h1 { font-size: 20px; font-weight: 900; color: var(--heading-color); }
+        .brand p { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+        .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+        .pill {
+            padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 900;
+            display: inline-flex; align-items: center; gap: 5px;
+        }
+        .pill-stu { background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe; }
+        .pill-on { background: #dcfce7; color: #15803d; border: 1.5px solid #86efac; }
+        .pill-off { background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; }
+
+        .btn-top {
+            padding: 8px 13px; border-radius: 13px; border: 2px solid var(--border-color);
+            background: var(--inner-box); color: var(--text-color); font-family: inherit;
+            font-size: 13px; font-weight: 800; text-decoration: none; cursor: pointer;
+        }
+        .btn-dash {
+            background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; border: none;
+        }
+
+        /* મુખ્ય ૪ ટેબ */
+        .main-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        @media (max-width: 760px) { .main-tabs { grid-template-columns: repeat(2, 1fr); } }
+        .main-tab-btn {
+            padding: 12px 10px; border-radius: 16px; border: 2.5px solid var(--border-color);
+            background: var(--inner-box); color: var(--text-color); font-family: inherit;
+            font-size: 14px; font-weight: 900; cursor: pointer; transition: all 0.2s;
+        }
+        .main-tab-btn:hover { transform: translateY(-2px); border-color: #8b5cf6; }
+        .main-tab-btn.active {
+            background: linear-gradient(135deg, #7c3aed, #ec4899); color: #fff;
+            border-color: transparent; box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3);
+        }
+
+        .section-panel { display: none; flex-direction: column; gap: 16px; }
+        .section-panel.active { display: flex; }
+
+        /* કોમન કાર્ડ અને બટન */
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+        .card {
+            background: var(--card-bg); border: 2px solid var(--border-color);
+            border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+        }
+        .card h3 { font-size: 16.5px; font-weight: 900; color: var(--heading-color); }
+
+        .stage {
+            background: var(--inner-box); border: 2px dashed var(--border-color);
+            border-radius: 14px; min-height: 200px; display: flex; align-items: center;
+            justify-content: center; padding: 10px; overflow: hidden;
+        }
+        .stage svg { width: 100%; max-width: 400px; max-height: 220px; }
+        text { font-family: 'Noto Sans Gujarati', sans-serif; font-weight: 800; }
+
+        .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+        .chip-btn {
+            padding: 7px 11px; border-radius: 10px; border: 2px solid var(--border-color);
+            background: var(--inner-box); color: var(--text-color); font-family: inherit;
+            font-size: 12.5px; font-weight: 800; cursor: pointer;
+        }
+        .chip-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+
+        .btn-action {
+            width: 100%; padding: 11px 16px; border-radius: 13px; border: none;
+            background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff;
+            font-family: inherit; font-size: 14px; font-weight: 900; cursor: pointer;
+        }
+        .btn-action:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-orange { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+        .btn-green { background: linear-gradient(135deg, #10b981, #059669); }
+
+        .slider-row {
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+            background: var(--inner-box); padding: 8px 12px; border-radius: 12px;
+            border: 1.5px solid var(--border-color); font-size: 13px; font-weight: 800;
+        }
+        .slider-row input[type="range"] { flex: 1; min-width: 90px; accent-color: #7c3aed; cursor: pointer; }
+        .val-tag {
+            background: rgba(124, 58, 237, 0.14); color: #7c3aed;
+            padding: 3px 9px; border-radius: 8px; font-weight: 900; min-width: 48px; text-align: center;
+        }
+        body.dark-mode .val-tag { color: #d8b4fe; }
+
+        .info-box {
+            background: var(--inner-box); border-left: 5px solid #2563eb;
+            border-radius: 10px; padding: 10px 13px; font-size: 13.5px; line-height: 1.6; font-weight: 700;
+        }
+
+        /* ૧. લેવલ ગેમ સ્ટાઈલ */
+        .info-strip {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+            background: var(--inner-box); padding: 12px 14px; border-radius: 15px; border: 2px solid var(--border-color);
+        }
+        .levels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+        .level-card {
+            background: var(--card-bg); border: 2px solid var(--border-color); border-radius: 18px;
+            padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+        }
+        .level-card.locked { opacity: 0.6; filter: grayscale(0.5); }
+        .lvl-badge { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 900; width: fit-content; }
+        .b-open { background: #dbeafe; color: #1d4ed8; }
+        .b-done { background: #dcfce7; color: #15803d; }
+        .b-lock { background: #e2e8f0; color: #475569; }
+
+        .read-card {
+            background: var(--inner-box); border: 2px solid var(--border-color);
+            border-radius: 16px; padding: 15px; margin-bottom: 12px;
+        }
+        .read-card h3 { margin-bottom: 8px; }
+        .read-card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.6; }
+
+        .progress-track { width: 100%; height: 11px; background: var(--border-color); border-radius: 999px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); width: 0%; transition: width 0.3s; }
+        .q-text { font-size: 17.5px; font-weight: 800; color: var(--heading-color); margin: 10px 0 14px; line-height: 1.5; }
+        .opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (max-width: 600px) { .opts-grid { grid-template-columns: 1fr; } }
+        .opt-btn {
+            padding: 13px; border-radius: 13px; border: 2px solid var(--border-color);
+            background: var(--inner-box); color: var(--text-color); font-family: inherit;
+            font-size: 15px; font-weight: 700; text-align: left; cursor: pointer;
+        }
+        .opt-btn.selected { border-color: #2563eb; background: rgba(37, 99, 235, 0.15); color: #1d4ed8; }
+        body.dark-mode .opt-btn.selected { color: #93c5fd; }
+
+        .review-item {
+            background: var(--card-bg); border: 2px solid var(--border-color);
+            border-radius: 13px; padding: 12px; margin-bottom: 10px; font-size: 13.5px;
+        }
+        .review-item.wrong { border-left: 6px solid #ef4444; }
+        .review-item.correct { border-left: 6px solid #10b981; }
+
+        /* ૨. ૧ થી ૧૦૦ ગ્રિડ */
+        .grid-100 {
+            display: grid; grid-template-columns: repeat(10, 1fr);
+            grid-template-rows: repeat(10, 1fr); grid-auto-flow: column; gap: 5px;
+        }
+        .num-cell {
+            aspect-ratio: 1/1; border-radius: 8px; border: 1.5px solid var(--border-color);
+            background: var(--card-bg); color: var(--text-color); font-size: 13.5px; font-weight: 800;
+            display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s;
+        }
+        @media (max-width: 520px) { .num-cell { font-size: 11px; } .grid-100 { gap: 3px; } }
+        .num-cell.dim { opacity: 0.22; }
+        .num-cell.lit { background: linear-gradient(135deg, #7c3aed, #ec4899); color: #fff; border-color: transparent; transform: scale(1.06); }
+        .num-cell.lit-b { background: linear-gradient(135deg, #2563eb, #06b6d4); color: #fff; border-color: transparent; transform: scale(1.05); }
+        .num-cell.selected { box-shadow: 0 0 0 3px #f59e0b; }
+
+        /* ૩. સિક્કો અને પાસો */
+        .coin {
+            width: 78px; height: 78px; border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fde047, #d97706); border: 4px solid #b45309;
+            display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; color: #451a03;
+            transition: transform 0.45s;
+        }
+        .coin.tail { background: radial-gradient(circle at 30% 30%, #e2e8f0, #64748b); border-color: #475569; color: #0f172a; }
+        .coin.spin { transform: rotateY(720deg) scale(1.1); }
+        .dice-box {
+            width: 74px; height: 74px; border-radius: 15px; background: #fff; border: 3px solid #2563eb;
+            display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 900; color: #1e3a8a;
+            transition: transform 0.4s;
+        }
+        .dice-box.roll { transform: rotate(360deg) scale(1.15); }
+
+        .hidden { display: none !important; }
+        .footer-note {
+            text-align: center; font-size: 12px; font-weight: 700; color: var(--text-muted);
+            padding-top: 10px; border-top: 2px dashed var(--border-color);
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <!-- હેડર -->
+    <header class="top-bar">
+        <div class="brand">
+            <div class="brand-icon">🪄</div>
+            <div>
+                <h1>ગણિતની જાદુઈ દુનિયા</h1>
+                <p>ધોરણ ૫ થી ૮ ના વિદ્યાર્થીઓ માટે (ઓનલાઈન + ઓફલાઈન)</p>
+            </div>
+        </div>
+        <div class="top-right">
+            <span id="stuPill" class="pill pill-stu">🦁 વિદ્યાર્થી</span>
+            <span id="netPill" class="pill pill-on">🟢 ઓનલાઈન</span>
+            <button class="btn-top" id="themeBtn" onclick="switchTheme()">🌙 ડાર્ક</button>
+            <a href="index.html" class="btn-top btn-dash">🏠 ડેશબોર્ડ</a>
+        </div>
+    </header>
+
+    <!-- ૪ મુખ્ય વિભાગ -->
+    <nav class="main-tabs">
+        <button class="main-tab-btn active" onclick="openMainTab('secLevels', this)">🎮 ૧. લેવલ ગેમ</button>
+        <button class="main-tab-btn" onclick="openMainTab('secNum100', this)">🔢 ૨. ૧ થી ૧૦૦ એકડા</button>
+        <button class="main-tab-btn" onclick="openMainTab('secLabs', this)">🧪 ૩. ગણિત પ્રયોગશાળા</button>
+        <button class="main-tab-btn" onclick="openMainTab('secGeom', this)">📐 ૪. આકારો અને ભૂમિતિ</button>
+    </nav>
+
+    <!-- ==================== ૧. લેવલ ગેમ ==================== -->
+    <section id="secLevels" class="section-panel active">
+        <div id="lvlMapView">
+            <div class="info-strip">
+                <strong id="lvlStatusText" style="color:var(--heading-color);">🔓 અનલોક લેવલ: 1</strong>
+                <div class="btn-group">
+                    <button class="chip-btn active" id="modeEasyBtn" onclick="setQuizMode('easy')">🌱 સરળ (૧૫ પ્રશ્નો)</button>
+                    <button class="chip-btn" id="modeFullBtn" onclick="setQuizMode('full')">🚀 પૂર્ણ (૨૫ પ્રશ્નો)</button>
+                </div>
+            </div>
+            <div class="levels-grid" id="levelsGrid" style="margin-top:14px;"></div>
+        </div>
+
+        <div id="lvlReadView" class="hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                <h2 id="readTitle" style="color:var(--heading-color); font-size:19px;"></h2>
+                <button class="btn-top" onclick="showLvlView('lvlMapView')">📋 બધા લેવલ</button>
+            </div>
+            <div id="readContent"></div>
+            <button class="btn-action btn-orange" id="startQuizBtn" onclick="startQuiz(false)">🚀 ટેસ્ટ શરૂ કરો</button>
+        </div>
+
+        <div id="lvlQuizView" class="hidden">
+            <div class="info-strip" style="margin-bottom:10px;">
+                <strong id="quizLbl">લેવલ 1</strong>
+                <strong id="qCounter">પ્રશ્ન 1 / 15</strong>
+                <strong id="timerTxt" style="color:#10b981;">⏱️ 00:00</strong>
+            </div>
+            <div class="progress-track" style="margin-bottom:14px;"><div class="progress-fill" id="progFill"></div></div>
+            <div class="card">
+                <span id="roundTag" class="lvl-badge b-open">🌱 સરળ રાઉન્ડ</span>
+                <div class="q-text" id="qText"></div>
+                <div class="opts-grid" id="optsList"></div>
+                <div style="display:flex; justify-content:space-between; gap:10px; margin-top:14px;">
+                    <button class="btn-top" id="prevBtn" onclick="prevQ()">⬅️ પાછળ</button>
+                    <button class="btn-action" style="width:auto; padding:10px 22px;" id="nextBtn" onclick="nextQ()">આગળ ➡️</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="lvlResView" class="hidden">
+            <div class="card" style="text-align:center;">
+                <h2 id="resHead" style="color:var(--heading-color);"></h2>
+                <div id="resScore" style="font-size:36px; font-weight:900; margin:6px 0;"></div>
+                <p id="resSub" style="font-size:14px; font-weight:700; color:var(--text-muted);"></p>
+                <div id="saveMsg" style="font-size:13px; font-weight:800; margin:6px 0;"></div>
+                <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:8px;">
+                    <button class="btn-top" onclick="showLvlView('lvlMapView')">📋 લેવલ મેપ</button>
+                    <button class="btn-action btn-orange hidden" style="width:auto;" id="retestWrongBtn" onclick="startQuiz(true)">🔄 ખોટા પ્રશ્નો ફરી રમો</button>
+                    <button class="btn-action btn-green" style="width:auto;" id="nextOrRetryBtn"></button>
+                </div>
+            </div>
+            <h3 style="margin-top:12px; color:var(--heading-color);">📝 પ્રશ્નવાર સમજૂતી (ખોટા પ્રશ્નો પહેલાં):</h3>
+            <div id="reviewList"></div>
+        </div>
+    </section>
+
+    <!-- ==================== ૨. ૧ થી ૧૦૦ જાદુઈ એકડા ==================== -->
+    <section id="secNum100" class="section-panel">
+        <div class="grid-2" style="align-items:start;">
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h3>🔢 ૧ થી ૧૦૦ નો ચાર્ટ (અંક પર ક્લિક કરો)</h3>
+                    <button class="chip-btn" onclick="reset100()">🔄 રીસેટ</button>
+                </div>
+                <div class="grid-100" id="grid100"></div>
+                <div class="info-box" id="numInspectBox">કોઈ પણ અંક પર ક્લિક કરો!</div>
+            </div>
+            <div class="card">
+                <h3>✨ સંખ્યાના પ્રકારો જુઓ</h3>
+                <div class="btn-group" id="numTypeBtns">
+                    <button class="chip-btn" onclick="show100Mode('prime', this)">અવિભાજ્ય (25)</button>
+                    <button class="chip-btn" onclick="show100Mode('comp', this)">વિભાજ્ય (74)</button>
+                    <button class="chip-btn" onclick="show100Mode('even', this)">બેકી (50)</button>
+                    <button class="chip-btn" onclick="show100Mode('odd', this)">એકી (50)</button>
+                    <button class="chip-btn" onclick="show100Mode('sq', this)">પૂર્ણવર્ગ (10)</button>
+                    <button class="chip-btn" onclick="show100Mode('cube', this)">પૂર્ણઘન (4)</button>
+                </div>
+                <h3>⚡ ઘડિયાની પેટર્ન (૨ થી ૧૧)</h3>
+                <div class="btn-group" id="multBtns"></div>
+                <div class="info-box" id="numModeInfo">ઉપરનું કોઈ પણ બટન દબાવીને ૧ થી ૧૦૦ માં છુપાયેલી પેટર્ન જુઓ!</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ૩. ગણિત પ્રયોગશાળા ==================== -->
+    <section id="secLabs" class="section-panel">
+        <div class="grid-2">
+            <!-- સિક્કો અને પાસો -->
+            <div class="card">
+                <h3>🪙 સિક્કો અને 🎲 પાસાની રમત (સંભાવના)</h3>
+                <div class="stage" style="gap:24px; flex-wrap:wrap;">
+                    <div class="coin" id="coinEl">છાપ (H)</div>
+                    <div class="dice-box" id="diceEl">5</div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <button class="btn-action btn-orange" onclick="tossCoin()">🪙 સિક્કો ઉછાળો</button>
+                    <button class="btn-action" onclick="rollDice()">🎲 પાસો ફેંકો</button>
+                </div>
+                <div class="info-box" id="probInfo">સિક્કામાં કુલ ૨ પરિણામ (H, T) અને પાસામાં કુલ ૬ પરિણામ (1 થી 6) હોય છે.</div>
+            </div>
+
+            <!-- અપૂર્ણાંક પિઝા -->
+            <div class="card">
+                <h3>🍕 અપૂર્ણાંક ↔ દશાંશ ↔ ટકાવારી (પિઝા લેબ)</h3>
+                <div class="slider-row">
+                    <span>અંશ:</span><input type="range" id="frNum" min="0" max="8" value="3" oninput="updateFrac()"><span class="val-tag" id="frNumV">3</span>
+                    <span>છેદ:</span><input type="range" id="frDen" min="2" max="10" value="4" oninput="updateFrac()"><span class="val-tag" id="frDenV">4</span>
+                </div>
+                <div class="stage"><svg id="fracSvg" viewBox="0 0 320 180"></svg></div>
+                <div class="info-box" id="fracInfo"></div>
+            </div>
+
+            <!-- સાદું vs ચક્રવૃદ્ધિ વ્યાજ -->
+            <div class="card">
+                <h3>📈 સાદું વ્યાજ (SI) vs ચક્રવૃદ્ધિ વ્યાજ (CI)</h3>
+                <div class="slider-row">
+                    <span>મુદ્દલ:</span><input type="range" id="intP" min="1000" max="20000" step="1000" value="10000" oninput="updateInt()"><span class="val-tag" id="intPV">₹10000</span>
+                </div>
+                <div class="slider-row">
+                    <span>દર:</span><input type="range" id="intR" min="5" max="20" value="10" oninput="updateInt()"><span class="val-tag" id="intRV">10%</span>
+                    <span>વર્ષ:</span><input type="range" id="intT" min="1" max="5" value="3" oninput="updateInt()"><span class="val-tag" id="intTV">3</span>
+                </div>
+                <div class="stage"><svg id="intSvg" viewBox="0 0 340 190"></svg></div>
+                <div class="info-box" id="intInfo"></div>
+            </div>
+
+            <!-- સરાસરી લેબ -->
+            <div class="card">
+                <h3>📊 સરાસરીનો અર્થ (ઊંચા-નીચાને સરખા કરો!)</h3>
+                <div class="btn-group" id="avgBtns">
+                    <button class="chip-btn active" onclick="setAvg([2,6,4,8], this)">2, 6, 4, 8</button>
+                    <button class="chip-btn" onclick="setAvg([3,9,6,2], this)">3, 9, 6, 2</button>
+                    <button class="chip-btn" onclick="setAvg([1,5,9,5], this)">1, 5, 9, 5</button>
+                </div>
+                <div class="stage"><svg id="avgSvg" viewBox="0 0 340 180"></svg></div>
+                <button class="btn-action btn-green" id="avgBtn" onclick="toggleAvg()">✨ બધાને સરખા લેવલમાં લાવો!</button>
+                <div class="info-box" id="avgInfo"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ૪. આકારો અને ભૂમિતિ ==================== -->
+    <section id="secGeom" class="section-panel">
+        <div class="grid-2">
+            <!-- ખૂણાનું સ્લાઇડર -->
+            <div class="card">
+                <h3>📐 ખૂણાના પ્રકાર (0° થી 360° ફેરવો)</h3>
+                <div class="slider-row">
+                    <span>ખૂણો:</span><input type="range" id="angSl" min="0" max="360" value="60" oninput="updateAng(this.value)"><span class="val-tag" id="angV">60°</span>
+                </div>
+                <div class="stage"><svg id="angSvg" viewBox="0 0 320 185"></svg></div>
+                <div class="info-box" id="angInfo"></div>
+            </div>
+
+            <!-- પરિમિતિ અને ક્ષેત્રફળ -->
+            <div class="card">
+                <h3>🟩 લાઈવ પરિમિતિ (વાડ) અને ક્ષેત્રફળ (ટાઇલ્સ)</h3>
+                <div class="btn-group" id="areaBtns">
+                    <button class="chip-btn active" onclick="setAreaType('rect', this)">લંબચોરસ</button>
+                    <button class="chip-btn" onclick="setAreaType('sq', this)">ચોરસ</button>
+                    <button class="chip-btn" onclick="setAreaType('cir', this)">વર્તુળ</button>
+                </div>
+                <div class="slider-row">
+                    <span id="arL1">લંબાઈ:</span><input type="range" id="arS1" min="2" max="12" value="8" oninput="updateArea()"><span class="val-tag" id="arV1">8</span>
+                    <span id="arL2">પહોળાઈ:</span><input type="range" id="arS2" min="2" max="10" value="5" oninput="updateArea()"><span class="val-tag" id="arV2">5</span>
+                </div>
+                <div class="stage"><svg id="areaSvg" viewBox="0 0 340 180"></svg></div>
+                <div class="info-box" id="areaInfo"></div>
+            </div>
+
+            <!-- બહુકોણ અને વિકર્ણો -->
+            <div class="card">
+                <h3>🔷 બહુકોણ, ખૂણા અને વિકર્ણો</h3>
+                <div class="slider-row">
+                    <span>બાજુઓ (n):</span><input type="range" id="polySl" min="3" max="10" value="5" oninput="updatePoly(this.value)"><span class="val-tag" id="polyV">5</span>
+                </div>
+                <div class="stage"><svg id="polySvg" viewBox="0 0 320 190"></svg></div>
+                <div class="info-box" id="polyInfo"></div>
+            </div>
+
+            <!-- પાયથાગોરસ ત્રિપુટી -->
+            <div class="card">
+                <h3>🔺 પાયથાગોરસ (કાટકોણ ત્રિકોણનો કર્ણ)</h3>
+                <div class="slider-row">
+                    <span>પાયો (a):</span><input type="range" id="pyA" min="3" max="15" value="3" oninput="updatePyth()"><span class="val-tag" id="pyAV">3</span>
+                    <span>વેધ (b):</span><input type="range" id="pyB" min="3" max="15" value="4" oninput="updatePyth()"><span class="val-tag" id="pyBV">4</span>
+                </div>
+                <div class="stage"><svg id="pythSvg" viewBox="0 0 320 180"></svg></div>
+                <div class="info-box" id="pythInfo"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-note">
+        બાળ આનંદ શાળા પોર્ટલ | ગણિતની જાદુઈ દુનિયા (ધોરણ ૫ થી ૮)
+    </footer>
+</div>
+
+<!-- ૨૫ લેવલના પ્રશ્નો માટે levels-data.js -->
+<script src="levels-data.js"></script>
+<script>
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxgW8v28rqJ_EdafPyEjoevE7DBMAz2NwHhyr-77c8vpf1ZpuSvegniYnh0G5oFIwU/exec";
+var PENDING_RES_KEY = "gk_offline_pending_results_v1";
+
+var currentStudent = null, stuKey = "guest";
+var unlockedLevel = 1, bestScores = {}, quizMode = "easy";
+var curLvl = null, activeQs = [], wrongQs = [], isRetest = false;
+var qIdx = 0, userAns = [], timerInt = null, secs = 0;
+
+function getJSON(k, d) { try { return JSON.parse(localStorage.getItem(k) || "null") || d; } catch (e) { return d; } }
+function setJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+function cleanText(s) {
+    if (!s) return "";
+    return s.replace(/<i[^>]*fa-[^>]*><\/i>/gi, "📌")
+            .replace(/TET\/TAT ના|TET\/TAT/gi, "ખાસ ઉપયોગી")
+            .replace(/\(TET નું ફેવરિટ\)|\(TET ફેવરિટ!?\)/gi, "(ખાસ સૂત્ર)")
+            .replace(/TET ગોલ્ડન/gi, "ગોલ્ડન")
+            .replace(/TET લેવલ/gi, "⭐ સ્માર્ટ રાઉન્ડ")
+            .replace(/બોસ રાઉન્ડ/gi, "🏆 ચેલેન્જ રાઉન્ડ")
+            .replace(/વોર્મ-અપ/gi, "🌱 સરળ રાઉન્ડ");
+}
+
+function updateNet() {
+    var el = document.getElementById("netPill");
+    if (!el) return;
+    el.className = "pill " + (navigator.onLine ? "pill-on" : "pill-off");
+    el.innerText = navigator.onLine ? "🟢 ઓનલાઈન" : "🔴 ઓફલાઈન";
+}
+
+function switchTheme() {
+    var d = document.body.classList.toggle("dark-mode");
+    localStorage.setItem("magic_maths_theme", d ? "dark" : "light");
+    document.getElementById("themeBtn").innerText = d ? "☀️ લાઈટ" : "🌙 ડાર્ક";
+}
+
+function openMainTab(id, btn) {
+    document.querySelectorAll(".section-panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".main-tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    if (btn) btn.classList.add("active");
+}
+
+function setActiveChip(cid, btn) {
+    document.querySelectorAll("#" + cid + " .chip-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+}
+
+/* ================= ૧. લેવલ ગેમ ================= */
+function setQuizMode(m) {
+    quizMode = m;
+    document.getElementById("modeEasyBtn").classList.toggle("active", m === "easy");
+    document.getElementById("modeFullBtn").classList.toggle("active", m === "full");
+    localStorage.setItem("magic_maths_mode_" + stuKey, m);
+}
+
+function showLvlView(id) {
+    ["lvlMapView", "lvlReadView", "lvlQuizView", "lvlResView"].forEach(v => document.getElementById(v).classList.add("hidden"));
+    document.getElementById(id).classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderLevels() {
+    document.getElementById("lvlStatusText").innerText = "🔓 અનલોક લેવલ: " + unlockedLevel;
+    var grid = document.getElementById("levelsGrid");
+    if (typeof LEVELS_DATA === "undefined" || !LEVELS_DATA.length) {
+        grid.innerHTML = '<div class="info-box">⚠️ કૃપા કરીને <strong>levels-data.js</strong> ફાઇલ આ જ ફોલ્ડરમાં અપલોડ કરો.</div>';
+        return;
+    }
+    grid.innerHTML = LEVELS_DATA.map(function(l) {
+        var open = l.level <= unlockedLevel;
+        var best = bestScores[l.level];
+        var badge = (best >= 60) ? '<span class="lvl-badge b-done">🏆 પાસ (' + best + '%)</span>'
+                  : (open ? '<span class="lvl-badge b-open">🔓 અનલોક</span>' : '<span class="lvl-badge b-lock">🔒 લોક</span>');
+        return '<div class="level-card ' + (open ? '' : 'locked') + '">' +
+            '<div>' + badge + '<h3 style="margin:8px 0 4px;">લેવલ ' + l.level + ': ' + l.title + '</h3>' +
+            '<p style="font-size:12.5px; color:var(--text-muted); font-weight:700;">' + l.subtitle + '</p></div>' +
+            '<button class="btn-action" ' + (open ? '' : 'disabled') + ' onclick="openLevel(' + l.level + ')">' +
+            (open ? '📖 વાંચો અને રમો' : '🔒 અગાઉનું લેવલ પાસ કરો') + '</button></div>';
+    }).join("");
+}
+
+function openLevel(num) {
+    curLvl = LEVELS_DATA.find(l => l.level === num);
+    if (!curLvl) return;
+    document.getElementById("readTitle").innerText = "લેવલ " + curLvl.level + ": " + curLvl.title;
+    document.getElementById("readContent").innerHTML = cleanText(curLvl.readingHtml);
+    var cnt = quizMode === "easy" ? Math.min(15, curLvl.questions.length) : curLvl.questions.length;
+    document.getElementById("startQuizBtn").innerText = "🚀 વાંચન પૂરું! " + cnt + " પ્રશ્નોનો ટેસ્ટ શરૂ કરો";
+    showLvlView("lvlReadView");
+}
+
+function startQuiz(retestOnly) {
+    isRetest = !!retestOnly;
+    activeQs = (isRetest && wrongQs.length) ? wrongQs.slice() : (quizMode === "easy" ? curLvl.questions.slice(0, 15) : curLvl.questions.slice());
+    qIdx = 0; userAns = new Array(activeQs.length).fill(null); secs = 0;
+    clearInterval(timerInt);
+    document.getElementById("quizLbl").innerText = "લેવલ " + curLvl.level + (isRetest ? " (ખોટા પ્રશ્નો)" : "");
+    timerInt = setInterval(function() {
+        secs++;
+        var m = String(Math.floor(secs / 60)).padStart(2, "0"), s = String(secs % 60).padStart(2, "0");
+        document.getElementById("timerTxt").innerText = "⏱️ " + m + ":" + s;
+    }, 1000);
+    renderQ(); showLvlView("lvlQuizView");
+}
+
+function renderQ() {
+    var q = activeQs[qIdx], tot = activeQs.length;
+    document.getElementById("qCounter").innerText = "પ્રશ્ન " + (qIdx + 1) + " / " + tot;
+    document.getElementById("progFill").style.width = (((qIdx + 1) / tot) * 100) + "%";
+    document.getElementById("roundTag").innerText = cleanText(q.round || "🌱 સરળ રાઉન્ડ");
+    document.getElementById("qText").innerHTML = (qIdx + 1) + ". " + q.q;
+    var lets = ["A", "B", "C", "D"];
+    document.getElementById("optsList").innerHTML = q.options.map(function(o, i) {
+        return '<button class="opt-btn ' + (userAns[qIdx] === i ? 'selected' : '') + '" onclick="pickOpt(' + i + ')"><strong>' + lets[i] + ')</strong> ' + o + '</button>';
+    }).join("");
+    document.getElementById("prevBtn").disabled = (qIdx === 0);
+    document.getElementById("nextBtn").innerText = (qIdx === tot - 1) ? "✅ સબમિટ કરો" : "આગળ ➡️";
+}
+function pickOpt(i) { userAns[qIdx] = i; renderQ(); }
+function prevQ() { if (qIdx > 0) { qIdx--; renderQ(); } }
+function nextQ() {
+    if (qIdx < activeQs.length - 1) { qIdx++; renderQ(); }
+    else {
+        var left = userAns.filter(a => a === null).length;
+        if (left > 0 && !confirm("હજુ " + left + " પ્રશ્નો બાકી છે. સબમિટ કરવું છે?")) return;
+        submitQuiz();
+    }
+}
+
+function submitQuiz() {
+    clearInterval(timerInt);
+    var tot = activeQs.length, score = 0, rev = [];
+    wrongQs = [];
+    activeQs.forEach(function(q, i) {
+        var ok = (userAns[i] === q.ans);
+        if (ok) score++; else wrongQs.push(q);
+        rev.push({ i: i, q: q, u: userAns[i], ok: ok });
+    });
+    var pct = Math.round((score / tot) * 100), pass = pct >= 60;
+    var timeStr = String(Math.floor(secs / 60)).padStart(2, "0") + ":" + String(secs % 60).padStart(2, "0");
+
+    if (!isRetest) {
+        if (pass && curLvl.level >= unlockedLevel) {
+            unlockedLevel = curLvl.level + 1;
+            localStorage.setItem("magic_maths_unlocked_level_" + stuKey, unlockedLevel);
+        }
+        if (!bestScores[curLvl.level] || pct > bestScores[curLvl.level]) {
+            bestScores[curLvl.level] = pct;
+            setJSON("magic_maths_best_scores_" + stuKey, bestScores);
+        }
+    }
+
+    document.getElementById("resHead").innerText = pass ? "🎉 શાબાશ! આગળનું લેવલ અનલોક થયું!" : "💪 સરસ પ્રયાસ! ૬૦% થી વધુ લાવીને આગળ વધો";
+    document.getElementById("resScore").innerText = score + " / " + tot + " (" + pct + "%)";
+    document.getElementById("resScore").style.color = pass ? "#10b981" : "#ef4444";
+    document.getElementById("resSub").innerText = "⏱️ સમય: " + timeStr + " | 🎯 પાસિંગ: ૬૦%";
+
+    var rb = document.getElementById("retestWrongBtn");
+    if (wrongQs.length) { rb.classList.remove("hidden"); rb.innerText = "🔄 " + wrongQs.length + " ખોટા પ્રશ્નો ફરી રમો"; }
+    else rb.classList.add("hidden");
+
+    var nb = document.getElementById("nextOrRetryBtn");
+    var nxt = LEVELS_DATA.find(l => l.level === curLvl.level + 1);
+    if (pass && nxt) { nb.innerText = "⏭️ લેવલ " + nxt.level + " શરૂ કરો"; nb.onclick = function() { openLevel(nxt.level); }; }
+    else { nb.innerText = "🔄 ફરી રમો"; nb.onclick = function() { startQuiz(false); }; }
+
+    rev.sort((a, b) => Number(a.ok) - Number(b.ok));
+    document.getElementById("reviewList").innerHTML = rev.map(function(r) {
+        var uT = r.u !== null ? r.q.options[r.u] : "બાકી";
+        return '<div class="review-item ' + (r.ok ? 'correct' : 'wrong') + '">' +
+            '<strong>પ્રશ્ન ' + (r.i + 1) + ':</strong> ' + r.q.q + '<br>' +
+            'તમારો જવાબ: <b style="color:' + (r.ok ? '#10b981' : '#ef4444') + '">' + uT + '</b>' +
+            (!r.ok ? ' | સાચો જવાબ: <b style="color:#10b981">' + r.q.options[r.q.ans] + '</b>' : '') +
+            '<div style="margin-top:5px; color:var(--text-muted);">💡 ' + cleanText(r.q.exp) + '</div></div>';
+    }).join("");
+
+    showLvlView("lvlResView"); renderLevels();
+
+    var sm = document.getElementById("saveMsg");
+    if (isRetest) { sm.innerText = "✨ ખોટા પ્રશ્નોનો મહાવરો પૂર્ણ થયો!"; sm.style.color = "#059669"; return; }
+
+    var payload = {
+        action: "saveResult",
+        fullName: currentStudent.fullName || currentStudent.firstName || "વિદ્યાર્થી",
+        standard: currentStudent.standard || "", school: currentStudent.school || "", village: currentStudent.village || "",
+        testId: "MATH_L" + curLvl.level, subject: "જાદુઈ ગણિત",
+        title: "લેવલ " + curLvl.level + ": " + curLvl.title,
+        score: score, totalMarks: tot, percentage: pct + "%", timeTaken: timeStr
+    };
+    function saveOff() {
+        var p = getJSON(PENDING_RES_KEY, []); p.push(payload); setJSON(PENDING_RES_KEY, p);
+        sm.innerText = "💾 ઓફલાઈન સેવ થયું! નેટ આવતાં ગૂગલ શીટમાં સિંક થઈ જશે."; sm.style.color = "#d97706";
+    }
+    if (!navigator.onLine) { saveOff(); return; }
+    sm.innerText = "☁️ ગૂગલ શીટમાં સેવ થાય છે..."; sm.style.color = "#2563eb";
+    fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+        .then(r => r.json()).then(d => {
+            if (d && d.success) { sm.innerText = "✅ પરિણામ ગૂગલ શીટમાં સેવ થઈ ગયું!"; sm.style.color = "#15803d"; }
+            else saveOff();
+        }).catch(saveOff);
+}
+
+/* ================= ૨. ૧ થી ૧૦૦ એકડા ================= */
+var PRIMES = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
+var SQUARES = [1,4,9,16,25,36,49,64,81,100], CUBES = [1,8,27,64];
+
+function build100() {
+    var h = "";
+    for (var i = 1; i <= 100; i++) h += '<div class="num-cell" id="c100-' + i + '" onclick="inspectNum(' + i + ')">' + i + '</div>';
+    document.getElementById("grid100").innerHTML = h;
+    var mh = "";
+    for (var m = 2; m <= 11; m++) mh += '<button class="chip-btn" onclick="showMult(' + m + ', this)">' + m + '</button>';
+    document.getElementById("multBtns").innerHTML = mh;
+}
+function reset100() {
+    document.querySelectorAll("#secNum100 .chip-btn").forEach(b => b.classList.remove("active"));
+    for (var i = 1; i <= 100; i++) document.getElementById("c100-" + i).className = "num-cell";
+    document.getElementById("numModeInfo").innerText = "ચાર્ટ રીસેટ થયો! કોઈ પણ બટન દબાવો.";
+}
+function show100Mode(m, btn) {
+    reset100(); if (btn) btn.classList.add("active");
+    var list = [], txt = "";
+    if (m === "prime") { list = PRIMES; txt = "અવિભાજ્ય સંખ્યાઓ (કુલ ૨૫): જેના માત્ર ૨ જ ભાગ પડે (1 અને પોતે). સૌથી નાની: 2."; }
+    else if (m === "comp") { for (var i=2;i<=100;i++) if (!PRIMES.includes(i)) list.push(i); txt = "વિભાજ્ય સંખ્યાઓ (કુલ ૭૪): જેના ૨ થી વધુ અવયવ હોય. સૌથી નાની: 4."; }
+    else if (m === "even") { for (var i=2;i<=100;i+=2) list.push(i); txt = "બેકી સંખ્યાઓ (કુલ ૫૦): છેલ્લો અંક 0, 2, 4, 6 કે 8."; }
+    else if (m === "odd") { for (var i=1;i<=99;i+=2) list.push(i); txt = "એકી સંખ્યાઓ (કુલ ૫૦): છેલ્લો અંક 1, 3, 5, 7 કે 9."; }
+    else if (m === "sq") { list = SQUARES; txt = "પૂર્ણવર્ગ (કુલ ૧૦): 1² થી 10² સુધીની સંખ્યાઓ."; }
+    else { list = CUBES; txt = "પૂર્ણઘન (કુલ ૪): 1³=1, 2³=8, 3³=27, 4³=64."; }
+    for (var i=1;i<=100;i++) document.getElementById("c100-"+i).classList.add(list.includes(i) ? "lit" : "dim");
+    document.getElementById("numModeInfo").innerText = txt;
+}
+function showMult(m, btn) {
+    reset100(); if (btn) btn.classList.add("active");
+    var cnt = 0;
+    for (var i=1;i<=100;i++) {
+        var ok = (i % m === 0); if (ok) cnt++;
+        document.getElementById("c100-"+i).classList.add(ok ? "lit-b" : "dim");
+    }
+    document.getElementById("numModeInfo").innerText = m + " ના ઘડિયાની કુલ " + cnt + " સંખ્યાઓ ૧ થી ૧૦૦ માં આવે છે!";
+}
+function inspectNum(n) {
+    document.querySelectorAll(".num-cell.selected").forEach(c => c.classList.remove("selected"));
+    document.getElementById("c100-"+n).classList.add("selected");
+    var f = []; for (var i=1;i<=n;i++) if (n%i===0) f.push(i);
+    var t = n===1 ? "વિશિષ્ટ (તટસ્થ)" : (PRIMES.includes(n) ? "અવિભાજ્ય" : "વિભાજ્ય");
+    document.getElementById("numInspectBox").innerHTML = "<strong>સંખ્યા " + n + ":</strong> " + t + " | " + (n%2===0?"બેકી":"એકી") +
+        "<br>અવયવો (" + f.length + "): " + f.join(", ") + " | વર્ગ: " + (n*n) + " | ઘન: " + (n*n*n);
+}
+
+/* ================= ૩. ગણિત પ્રયોગશાળા ================= */
+function tossCoin() {
+    var el = document.getElementById("coinEl"), h = Math.random() < 0.5;
+    el.className = "coin " + (h ? "" : "tail") + " spin";
+    el.innerText = h ? "છાપ (H)" : "કાંટો (T)";
+    setTimeout(() => el.classList.remove("spin"), 420);
+    document.getElementById("probInfo").innerHTML = "સિક્કો ઉછાળતાં મળ્યું: <strong>" + (h ? "છાપ (H)" : "કાંટો (T)") + "</strong> | સંભાવના = <strong>1/2</strong>";
+}
+function rollDice() {
+    var el = document.getElementById("diceEl"), v = Math.floor(Math.random() * 6) + 1;
+    el.classList.add("roll"); el.innerText = v;
+    setTimeout(() => el.classList.remove("roll"), 380);
+    document.getElementById("probInfo").innerHTML = "પાસા પર અંક આવ્યો: <strong>" + v + "</strong> (" + (v%2===0?"બેકી":"એકી") + ") | કોઈ પણ ૧ અંક આવવાની સંભાવના = <strong>1/6</strong>";
+}
+function updateFrac() {
+    var den = +document.getElementById("frDen").value, ns = document.getElementById("frNum");
+    ns.max = den; var num = Math.min(+ns.value, den); ns.value = num;
+    document.getElementById("frNumV").innerText = num; document.getElementById("frDenV").innerText = den;
+    var cx = 160, cy = 90, r = 68, s = "";
+    for (var i=0;i<den;i++) {
+        var a1 = (-90 + (360/den)*i)*Math.PI/180, a2 = (-90 + (360/den)*(i+1))*Math.PI/180;
+        s += '<path d="M '+cx+' '+cy+' L '+(cx+r*Math.cos(a1))+' '+(cy+r*Math.sin(a1))+' A '+r+' '+r+' 0 0 1 '+(cx+r*Math.cos(a2))+' '+(cy+r*Math.sin(a2))+' Z" fill="'+(i<num?'#f59e0b':'#e2e8f0')+'" stroke="#fff" stroke-width="2"/>';
+    }
+    document.getElementById("fracSvg").innerHTML = s + '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#b45309" stroke-width="2.5"/>';
+    document.getElementById("fracInfo").innerHTML = "અપૂર્ણાંક: <strong>" + num + "/" + den + "</strong> = દશાંશ: <strong>" + (num/den).toFixed(2) + "</strong> = ટકા: <strong>" + ((num/den)*100).toFixed(1) + "%</strong>";
+}
+function updateInt() {
+    var P = +document.getElementById("intP").value, R = +document.getElementById("intR").value, T = +document.getElementById("intT").value;
+    document.getElementById("intPV").innerText = "₹" + P; document.getElementById("intRV").innerText = R + "%"; document.getElementById("intTV").innerText = T;
+    var si = Math.round(P*R*T/100), ci = Math.round(P*Math.pow(1+R/100,T)-P), mx = Math.max(ci, 100), sw = 260/T, b = "";
+    for (var y=1;y<=T;y++) {
+        var h1 = ((P*R*y/100)/mx)*120, h2 = ((P*Math.pow(1+R/100,y)-P)/mx)*120, x = 45 + (y-1)*sw;
+        b += '<rect x="'+x+'" y="'+(155-h1)+'" width="'+(sw*0.35)+'" height="'+h1+'" rx="3" fill="#3b82f6"/>' +
+             '<rect x="'+(x+sw*0.38)+'" y="'+(155-h2)+'" width="'+(sw*0.35)+'" height="'+h2+'" rx="3" fill="#10b981"/>' +
+             '<text x="'+(x+sw*0.35)+'" y="174" text-anchor="middle" fill="#64748b" font-size="11">વ.'+y+'</text>';
+    }
+    document.getElementById("intSvg").innerHTML = '<line x1="35" y1="155" x2="315" y2="155" stroke="#64748b" stroke-width="2"/>' + b +
+        '<text x="45" y="18" fill="#2563eb" font-size="11">■ સાદું (SI)</text><text x="150" y="18" fill="#059669" font-size="11">■ ચક્રવૃદ્ધિ (CI)</text>';
+    document.getElementById("intInfo").innerHTML = "સાદું વ્યાજ: <strong>₹" + si + "</strong> | ચક્રવૃદ્ધિ: <strong>₹" + ci + "</strong> | તફાવત: <strong>₹" + (ci-si) + "</strong>";
+}
+var avgArr = [2,6,4,8], avgEq = false;
+function setAvg(a, btn) { avgArr = a; avgEq = false; setActiveChip("avgBtns", btn); document.getElementById("avgBtn").innerText = "✨ બધાને સરખા લેવલમાં લાવો!"; renderAvg(); }
+function toggleAvg() { avgEq = !avgEq; document.getElementById("avgBtn").innerText = avgEq ? "🔄 મૂળ બ્લોક્સ જુઓ" : "✨ બધાને સરખા લેવલમાં લાવો!"; renderAvg(); }
+function renderAvg() {
+    var sum = avgArr.reduce((s,v)=>s+v,0), avg = sum/avgArr.length, vs = avgEq ? avgArr.map(()=>avg) : avgArr;
+    var cols = ["#3b82f6","#ec4899","#f59e0b","#10b981"], b = "";
+    vs.forEach((v,i) => {
+        var h = v*12, x = 58 + i*58;
+        b += '<rect x="'+x+'" y="'+(150-h)+'" width="40" height="'+h+'" rx="5" fill="'+(avgEq?'#10b981':cols[i])+'"/>' +
+             '<text x="'+(x+20)+'" y="'+(144-h)+'" text-anchor="middle" fill="#0f172a" font-size="12">'+v+'</text>';
+    });
+    var ay = 150 - avg*12;
+    document.getElementById("avgSvg").innerHTML = '<line x1="40" y1="150" x2="300" y2="150" stroke="#64748b" stroke-width="2"/>' + b +
+        '<line x1="40" y1="'+ay+'" x2="300" y2="'+ay+'" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,4"/>';
+    document.getElementById("avgInfo").innerHTML = "સરવાળો = " + sum + " | સંખ્યા = " + avgArr.length + " | <strong>સરાસરી = " + avg + "</strong>";
+}
+
+/* ================= ૪. આકારો અને ભૂમિતિ ================= */
+function updateAng(d) {
+    d = +d; document.getElementById("angV").innerText = d + "°";
+    var cx = 160, cy = 105, r = 68, rad = -d*Math.PI/180, x2 = cx+r*Math.cos(rad), y2 = cy+r*Math.sin(rad);
+    document.getElementById("angSvg").innerHTML =
+        '<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+r)+'" y2="'+cy+'" stroke="#2563eb" stroke-width="4"/>' +
+        '<line x1="'+cx+'" y1="'+cy+'" x2="'+x2+'" y2="'+y2+'" stroke="#ec4899" stroke-width="4"/>' +
+        '<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="#0f172a"/><text x="'+(cx+22)+'" y="'+(cy-12)+'" fill="#ec4899" font-size="14">'+d+'°</text>';
+    var nm = d===0?"શૂન્યકોણ":(d<90?"લઘુકોણ (< 90°)":(d===90?"કાટકોણ (90°)":(d<180?"ગુરુકોણ (90°-180°)":(d===180?"સરળકોણ (180°)":(d<360?"વિપરીતકોણ":"સંપૂર્ણકોણ (360°)")))));
+    document.getElementById("angInfo").innerHTML = "<strong>" + nm + "</strong> (માપ: " + d + "°)";
+}
+var areaType = "rect";
+function setAreaType(t, btn) {
+    areaType = t; setActiveChip("areaBtns", btn);
+    document.getElementById("arL1").innerText = t==="rect"?"લંબાઈ:":(t==="sq"?"બાજુ:":"ત્રિજ્યા:");
+    document.getElementById("arL2").style.display = t==="rect"?"inline":"none";
+    document.getElementById("arS2").style.display = t==="rect"?"inline":"none";
+    document.getElementById("arV2").style.display = t==="rect"?"inline":"none";
+    updateArea();
+}
+function updateArea() {
+    var v1 = +document.getElementById("arS1").value, v2 = +document.getElementById("arS2").value;
+    document.getElementById("arV1").innerText = v1; document.getElementById("arV2").innerText = v2;
+    var svg = document.getElementById("areaSvg"), inf = document.getElementById("areaInfo");
+    if (areaType === "rect") {
+        var w = v1*18, h = v2*12, x = (340-w)/2, y = (180-h)/2;
+        svg.innerHTML = '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="rgba(16,185,129,0.28)" stroke="#ef4444" stroke-width="3.5"/>';
+        inf.innerHTML = "પરિમિતિ = 2("+v1+"+"+v2+") = <strong>"+(2*(v1+v2))+"</strong> | ક્ષેત્રફળ = <strong>"+(v1*v2)+"</strong>";
+    } else if (areaType === "sq") {
+        var s = v1*11, x = (340-s)/2, y = (180-s)/2;
+        svg.innerHTML = '<rect x="'+x+'" y="'+y+'" width="'+s+'" height="'+s+'" fill="rgba(37,99,235,0.28)" stroke="#ef4444" stroke-width="3.5"/>';
+        inf.innerHTML = "પરિમિતિ (4a) = <strong>"+(4*v1)+"</strong> | ક્ષેત્રફળ (a²) = <strong>"+(v1*v1)+"</strong>";
+    } else {
+        var r = v1*6;
+        svg.innerHTML = '<circle cx="170" cy="90" r="'+r+'" fill="rgba(245,158,11,0.28)" stroke="#ef4444" stroke-width="3.5"/>';
+        inf.innerHTML = "પરિઘ (2πr) ≈ <strong>"+(2*Math.PI*v1).toFixed(1)+"</strong> | ક્ષેત્રફળ (πr²) ≈ <strong>"+(Math.PI*v1*v1).toFixed(1)+"</strong>";
+    }
+}
+function updatePoly(n) {
+    n = +n; var nm = {3:"ત્રિકોણ",4:"ચતુષ્કોણ",5:"પંચકોણ",6:"ષટ્કોણ",7:"સપ્તકોણ",8:"અષ્ટકોણ",9:"નવકોણ",10:"દશકોણ"};
+    document.getElementById("polyV").innerText = n + " (" + nm[n] + ")";
+    var cx = 160, cy = 95, r = 72, pts = [], lines = "";
+    for (var i=0;i<n;i++) { var a = (-90+(360/n)*i)*Math.PI/180; pts.push([cx+r*Math.cos(a), cy+r*Math.sin(a)]); }
+    for (var i=0;i<n;i++) for (var j=i+2;j<n;j++) if (!(i===0&&j===n-1))
+        lines += '<line x1="'+pts[i][0]+'" y1="'+pts[i][1]+'" x2="'+pts[j][0]+'" y2="'+pts[j][1]+'" stroke="#ec4899" stroke-width="1.5" opacity="0.7"/>';
+    document.getElementById("polySvg").innerHTML = '<polygon points="'+pts.map(p=>p.join(",")).join(" ")+'" fill="rgba(245,158,11,0.2)" stroke="#d97706" stroke-width="3"/>' + lines;
+    document.getElementById("polyInfo").innerHTML = "ખૂણાનો સરવાળો = <strong>"+((n-2)*180)+"°</strong> | કુલ વિકર્ણો = <strong>"+(n*(n-3)/2)+"</strong>";
+}
+function updatePyth() {
+    var a = +document.getElementById("pyA").value, b = +document.getElementById("pyB").value, c = Math.sqrt(a*a+b*b);
+    document.getElementById("pyAV").innerText = a; document.getElementById("pyBV").innerText = b;
+    var w = Math.min(160, 50+a*7), h = Math.min(110, 40+b*5), x = 85, y = 145;
+    document.getElementById("pythSvg").innerHTML = '<polygon points="'+x+','+y+' '+(x+w)+','+y+' '+x+','+(y-h)+'" fill="rgba(16,185,129,0.25)" stroke="#059669" stroke-width="3"/>' +
+        '<rect x="'+x+'" y="'+(y-14)+'" width="14" height="14" fill="none" stroke="#ef4444" stroke-width="2"/>' +
+        '<text x="'+(x+w/2)+'" y="'+(y+18)+'" fill="#2563eb" font-size="12">a='+a+'</text>' +
+        '<text x="'+(x-34)+'" y="'+(y-h/2)+'" fill="#059669" font-size="12">b='+b+'</text>' +
+        '<text x="'+(x+w/2+10)+'" y="'+(y-h/2)+'" fill="#ef4444" font-size="13">c='+(Number.isInteger(c)?c:c.toFixed(2))+'</text>';
+    document.getElementById("pythInfo").innerHTML = a+"² + "+b+"² = "+(a*a+b*b)+" ➜ <strong>કર્ણ c = "+(Number.isInteger(c)?c:c.toFixed(2))+"</strong>";
+}
+
+window.addEventListener("online", updateNet);
+window.addEventListener("offline", updateNet);
+
+window.addEventListener("DOMContentLoaded", function() {
+    updateNet();
+    var saved = localStorage.getItem("kids_portal_student");
+    if (!saved) { window.location.href = "index.html"; return; }
+    try { currentStudent = JSON.parse(saved); } catch (e) { window.location.href = "index.html"; return; }
+
+    var fn = currentStudent.fullName || currentStudent.firstName || "વિદ્યાર્થી";
+    stuKey = fn.trim().toLowerCase();
+    document.getElementById("stuPill").innerText = (currentStudent.avatar || "🦁") + " " + fn;
+
+    unlockedLevel = parseInt(localStorage.getItem("magic_maths_unlocked_level_" + stuKey) || "1", 10);
+    bestScores = getJSON("magic_maths_best_scores_" + stuKey, {});
+
+    var sm = localStorage.getItem("magic_maths_mode_" + stuKey);
+    if (sm) setQuizMode(sm);
+    else {
+        var std = String(currentStudent.standard || "");
+        setQuizMode((std.indexOf("૭") !== -1 || std.indexOf("૮") !== -1 || std.indexOf("7") !== -1 || std.indexOf("8") !== -1) ? "full" : "easy");
+    }
+
+    if (localStorage.getItem("magic_maths_theme") === "dark") {
+        document.body.classList.add("dark-mode");
+        document.getElementById("themeBtn").innerText = "☀️ લાઈટ";
+    }
+
+    renderLevels();
+    build100(); inspectNum(2);
+    updateFrac(); updateInt(); renderAvg();
+    updateAng(60); updateArea(); updatePoly(5); updatePyth();
+});
+</script>
+</body>
+</html>
