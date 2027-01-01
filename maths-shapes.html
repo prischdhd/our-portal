@@ -1895,21 +1895,7 @@ window.registerShapeTab = function(tabObj) {
     if (typeof tabObj.init === "function") tabObj.init();
 };
 
-).then(res => {
-            if (res.ok) {
-                const a = document.createElement("a");
-                a.href = file;
-                a.className = "extra-link-btn";
-                a.innerHTML = `<i class="fa-solid fa-wand-sparkles"></i> ભાગ ${i + 2}`;
-                document.getElementById("topActions").prepend(a);
-            }
-        }).catch(() => {});
-    });
-    const s = document.createElement("script");
-    s.src = "shapes2.js";
-    s.onerror = () => {};
-    document.body.appendChild(s);
-}
+
 
 /* ================= પ્રારંભિક લોડ (તમામ ૮ ટેબ) ================= */
 window.addEventListener("DOMContentLoaded", () => {
