@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>સામાન્ય જ્ઞાન કસોટી - ઓનલાઈન અને ઓફલાઈન પોર્ટલ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Noto Sans Gujarati', 'Shruti', 'Nirmala UI', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 45%, #f472b6 100%);
+            background-attachment: fixed;
+            padding: 14px;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        #confettiCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .bubble {
+            position: fixed; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.16);
+            z-index: 0; pointer-events: none;
+            animation: floatB 7s ease-in-out infinite;
+        }
+        .b1 { width: 140px; height: 140px; top: 5%; left: 4%; }
+        .b2 { width: 200px; height: 200px; bottom: 6%; right: 5%; animation-delay: 2s; }
+        .b3 { width: 90px; height: 90px; top: 60%; left: 8%; animation-delay: 4s; }
+        @keyframes floatB { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+        .quiz-shell {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 740px;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 28px;
+            border: 4px solid #fde047;
+            box-shadow: 0 22px 48px rgba(15, 23, 42, 0.28);
+            padding: 20px 22px;
+            animation: popIn 0.35s ease;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.96) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* ઓફલાઈન / ઓનલાઈન સિંક અને સેટ પસંદગી પટ્ટી */
+        .control-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #eff6ff;
+            border: 2px solid #bfdbfe;
+            border-radius: 16px;
+            padding: 8px 12px;
+            margin-bottom: 14px;
+        }
+        .set-picker-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex: 1 1 220px;
+        }
+        .set-picker-wrap label {
+            font-size: 12.5px;
+            font-weight: 900;
+            color: #1e3a8a;
+            white-space: nowrap;
+        }
+        .set-select {
+            flex: 1;
+            padding: 7px 10px;
+            border-radius: 12px;
+            border: 2px solid #93c5fd;
+            background: #ffffff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            color: #0f172a;
+            outline: none;
+            cursor: pointer;
+        }
+        .sync-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .net-badge {
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .net-online { background: #dcfce7; color: #15803d; border: 1.5px solid #86efac; }
+        .net-offline { background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; }
+        .btn-sync-pill {
+            padding: 5px 11px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 900;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 3px 8px rgba(234, 88, 12, 0.3);
+        }
+        .btn-sync-pill:disabled { opacity: 0.7; cursor: wait; }
+
+        /* ટોપ બાર */
+        .quiz-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 3px dashed #e2e8f0;
+            margin-bottom: 14px;
+        }
+        .title-block h1 {
+            font-size: 19px;
+            font-weight: 900;
+            color: #1e3a8a;
+            line-height: 1.3;
+        }
+        .title-block p {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #64748b;
+            margin-top: 2px;
+        }
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .pill-chip {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .chip-score { background: #dcfce7; color: #15803d; border: 1.5px solid #86efac; }
+        .chip-timer { background: #eff6ff; color: #1d4ed8; border: 1.5px solid #93c5fd; font-family: monospace; font-size: 14px; }
+        .btn-icon-round {
+            width: 38px; height: 38px; border-radius: 12px;
+            border: 2px solid #cbd5e1; background: #f8fafc;
+            color: #334155; cursor: pointer; font-size: 15px;
+            display: inline-flex; align-items: center; justify-content: center;
+        }
+        .btn-icon-round:hover { border-color: #3b82f6; color: #2563eb; }
+
+        /* વિદ્યાર્થી માહિતી પટ્ટી */
+        .student-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 9px 14px;
+            margin-bottom: 14px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #1e293b;
+        }
+        .student-strip-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .student-strip-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+        .btn-switch-stu {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            color: #475569;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .btn-switch-stu:hover { border-color: #2563eb; color: #2563eb; }
+
+        .btn-wrong-bank-pill {
+            background: linear-gradient(135deg, #e11d48, #f43f5e);
+            color: #ffffff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 900;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 4px 10px rgba(225, 29, 72, 0.28);
+        }
+        .btn-wrong-bank-pill:hover { transform: scale(1.03); }
+
+        .wrong-mode-banner {
+            display: none;
+            background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+            border: 2px solid #fb7185;
+            color: #9f1239;
+            border-radius: 16px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            font-size: 13.5px;
+            font-weight: 900;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-exit-wrong {
+            background: #ffffff;
+            border: 1.5px solid #fb7185;
+            color: #be123c;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        /* ઓટો-સેવ રિઝ્યુમ નોટિસ */
+        .resume-banner {
+            display: none;
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            color: #92400e;
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            font-size: 13px;
+            font-weight: 800;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-mini-reset {
+            background: #ffffff;
+            border: 1.5px solid #f59e0b;
+            color: #b45309;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* પ્રોગ્રેસ બાર */
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 900;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f59e0b, #ec4899, #6366f1);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* પ્રશ્ન કાર્ડ */
+        .question-box {
+            background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+            border: 2.5px solid #bfdbfe;
+            border-radius: 22px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+        .q-badge {
+            display: inline-block;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 900;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+        .q-text {
+            font-size: 18.5px;
+            font-weight: 900;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+
+        /* ૪ વિકલ્પો */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 11px;
+            margin-bottom: 16px;
+        }
+        .opt-btn {
+            width: 100%;
+            text-align: left;
+            padding: 14px 16px;
+            border-radius: 18px;
+            border: 2.5px solid #cbd5e1;
+            background: #ffffff;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            color: #1e293b;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.18s ease;
+        }
+        .opt-btn:hover:not(:disabled) {
+            border-color: #3b82f6;
+            background: #f0f9ff;
+            transform: translateY(-2px);
+        }
+        .opt-btn:disabled { cursor: default; }
+        .opt-letter {
+            width: 34px; height: 34px;
+            border-radius: 11px;
+            background: #e2e8f0;
+            color: #1e3a8a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+        .opt-btn.correct {
+            border-color: #10b981;
+            background: #dcfce7;
+            color: #065f46;
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.22);
+        }
+        .opt-btn.correct .opt-letter { background: #10b981; color: #ffffff; }
+        .opt-btn.wrong {
+            border-color: #ef4444;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .opt-btn.wrong .opt-letter { background: #ef4444; color: #ffffff; }
+
+        /* ફીડબેક બોક્સ */
+        .feedback-box {
+            display: none;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 900;
+            margin-bottom: 14px;
+            text-align: center;
+            animation: popIn 0.25s ease;
+        }
+        .feedback-box.ok { background: #dcfce7; color: #15803d; border: 2px solid #86efac; display: block; }
+        .feedback-box.no { background: #fee2e2; color: #b91c1c; border: 2px solid #fca5a5; display: block; }
+
+        .btn-next {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 16.5px;
+            font-weight: 900;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 8px 18px rgba(79, 70, 229, 0.35);
+        }
+        .btn-next:hover { transform: translateY(-2px); }
+
+        /* ==================== અભિનંદન કાર્ડ (Mini Certificate) ==================== */
+        #resultScreen { display: none; }
+        .cert-card {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 45%, #e0f2fe 100%);
+            border: 4px solid #f59e0b;
+            border-radius: 26px;
+            padding: 24px 18px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 14px 32px rgba(245, 158, 11, 0.22);
+            margin-bottom: 16px;
+        }
+        .cert-ribbon {
+            display: inline-block;
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 900;
+            padding: 5px 16px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .cert-avatar {
+            width: 78px; height: 78px;
+            margin: 0 auto 8px;
+            border-radius: 24px;
+            background: #ffffff;
+            border: 3px solid #f59e0b;
+            font-size: 44px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+        }
+        .cert-student-name {
+            font-size: 23px;
+            font-weight: 900;
+            color: #1e3a8a;
+        }
+        .cert-student-meta {
+            font-size: 13px;
+            font-weight: 800;
+            color: #475569;
+            margin: 4px 0 12px;
+        }
+        .cert-stars {
+            font-size: 34px;
+            margin: 6px 0;
+            letter-spacing: 4px;
+        }
+        .cert-remark {
+            font-size: 16px;
+            font-weight: 900;
+            color: #059669;
+            margin-bottom: 14px;
+        }
+        .cert-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .cert-stat-box {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #fde68a;
+            border-radius: 16px;
+            padding: 10px 6px;
+        }
+        .cert-stat-lbl { font-size: 11.5px; font-weight: 800; color: #64748b; }
+        .cert-stat-val { font-size: 20px; font-weight: 900; color: #1e3a8a; margin-top: 2px; }
+
+        .save-status {
+            text-align: center;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 13.5px;
+            font-weight: 800;
+            margin-bottom: 14px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1.5px solid #bfdbfe;
+        }
+        .save-status.saved { background: #dcfce7; color: #15803d; border-color: #86efac; }
+        .save-status.offline { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+
+        .result-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .btn-act {
+            padding: 13px 12px;
+            border: none;
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 900;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            color: #ffffff;
+        }
+        .btn-wrong-retest {
+            background: linear-gradient(135deg, #e11d48, #be123c);
+            grid-column: 1 / -1;
+            box-shadow: 0 8px 18px rgba(225, 29, 72, 0.32);
+            display: none;
+        }
+        .btn-dash { background: linear-gradient(135deg, #2563eb, #4f46e5); grid-column: 1 / -1; }
+        .btn-next-set { background: linear-gradient(135deg, #10b981, #059669); }
+        .btn-retry { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+        .btn-review-toggle {
+            width: 100%;
+            padding: 12px;
+            border-radius: 16px;
+            border: 2px solid #fca5a5;
+            background: #fff1f2;
+            color: #be123c;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 900;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+
+        /* ખોટા પ્રશ્નોનું રિવ્યૂ */
+        #wrongReviewBox { display: none; margin-top: 10px; }
+        .wrong-item {
+            background: #ffffff;
+            border: 2px solid #fecdd3;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .wrong-q { font-size: 14.5px; font-weight: 900; color: #0f172a; margin-bottom: 8px; }
+        .wrong-ans-line { font-size: 13.5px; font-weight: 800; color: #dc2626; margin-bottom: 4px; }
+        .right-ans-line { font-size: 13.5px; font-weight: 800; color: #059669; }
+
+        /* ઓફલાઈન / ગેસ્ટ એન્ટ્રી ફોર્મ */
+        #guestModal {
+            display: none;
+            text-align: center;
+            padding: 14px 8px;
+        }
+        .guest-input, .guest-select {
+            width: 100%; max-width: 340px; padding: 11px 14px;
+            border-radius: 14px; border: 2.5px solid #cbd5e1;
+            font-family: inherit; font-size: 15px; font-weight: 800;
+            margin: 8px auto; display: block; background: #f8fafc;
+        }
+
+        @media (max-width: 520px) {
+            .quiz-shell { padding: 16px 14px; border-radius: 22px; }
+            .q-text { font-size: 16.5px; }
+            .opt-btn { font-size: 15px; padding: 12px 13px; }
+            .result-actions { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+<div class="bubble b1"></div>
+<div class="bubble b2"></div>
+<div class="bubble b3"></div>
+
+<div class="quiz-shell">
+    <!-- સેટ પસંદગી + ઓનલાઈન/ઓફલાઈન ઓટો-સિંક પટ્ટી -->
+    <div class="control-strip">
+        <div class="set-picker-wrap">
+            <label for="setSelector">📚 સેટ:</label>
+            <select id="setSelector" class="set-select" onchange="onSetChange()"></select>
+        </div>
+        <div class="sync-controls">
+            <span id="netStatusBadge" class="net-badge net-online">🟢 ઓનલાઈન</span>
+            <button type="button" id="btnManualSync" class="btn-sync-pill" onclick="syncPendingQueue(true)">
+                ☁️ <span id="pendingSyncCount">0</span> બાકી (સિંક કરો)
+            </button>
+        </div>
+    </div>
+
+    <!-- ટોપ બાર -->
+    <div class="quiz-topbar">
+        <div class="title-block">
+            <h1 id="quizTitle">સામાન્ય જ્ઞાન કસોટી</h1>
+            <p id="quizRange">ધોરણ ૫ થી ૮</p>
+        </div>
+        <div class="topbar-right">
+            <span class="pill-chip chip-score">✅ <span id="liveScore">0</span></span>
+            <span class="pill-chip chip-timer">⏱️ <span id="liveTimer">00:00</span></span>
+            <button type="button" class="btn-icon-round" id="soundToggleBtn" onclick="toggleSound()" title="અવાજ ચાલુ/બંધ">
+                <i id="soundIcon" class="fa-solid fa-volume-high"></i>
+            </button>
+            <a href="index.html" class="btn-icon-round" title="ડેશબોર્ડ પર જાઓ" style="text-decoration:none;">
+                <i class="fa-solid fa-house"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- વિદ્યાર્થી પટ્ટી -->
+    <div class="student-strip">
+        <div class="student-strip-left">
+            <span id="stAvatar" style="font-size:20px;">🦁</span>
+            <span id="stName">વિદ્યાર્થી</span>
+            <span style="color:#94a3b8;">|</span>
+            <span id="stStd" style="color:#2563eb;">ધોરણ</span>
+            <button type="button" class="btn-switch-stu" onclick="openGuestModal()">✏️ બદલો</button>
+        </div>
+        <div class="student-strip-right">
+            <button type="button" id="btnTopWrongBank" class="btn-wrong-bank-pill" onclick="startAllWrongBankTest()">
+                🎯 ખોટા પ્રશ્નોનો ટેસ્ટ (<span id="topWrongBankCount">0</span>)
+            </button>
+            <span id="stTestId" style="background:#e0e7ff; color:#3730a3; padding:3px 10px; border-radius:999px; font-size:12px;">GK01</span>
+        </div>
+    </div>
+
+    <!-- ઓફલાઈન / ગેસ્ટ વિદ્યાર્થી એન્ટ્રી -->
+    <div id="guestModal">
+        <div style="font-size:48px; margin-bottom:6px;">🎒</div>
+        <h2 style="color:#1e3a8a; font-size:20px; font-weight:900;">વિદ્યાર્થીની વિગત લખો</h2>
+        <p style="font-size:13px; color:#64748b; font-weight:700; margin-top:4px;">ઓનલાઈન અને ઓફલાઈન બંનેમાં ચાલશે</p>
+        <input type="text" id="guestNameInput" class="guest-input" placeholder="વિદ્યાર્થીનું પૂરું નામ (દા.ત. આરવ પટેલ)">
+        <select id="guestStdInput" class="guest-select">
+            <option value="ધોરણ ૫">ધોરણ ૫</option>
+            <option value="ધોરણ ૬">ધોરણ ૬</option>
+            <option value="ધોરણ ૭">ધોરણ ૭</option>
+            <option value="ધોરણ ૮">ધોરણ ૮</option>
+            <option value="ધોરણ ૩">ધોરણ ૩</option>
+            <option value="ધોરણ ૪">ધોરણ ૪</option>
+        </select>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:12px;">
+            <button type="button" class="btn-act btn-next-set" style="padding:12px 24px;" onclick="startAsGuest()">🚀 કસોટી શરૂ કરો</button>
+            <a href="index.html" class="btn-act" style="background:#2563eb; padding:12px 22px;">🔑 પોર્ટલ લૉગિન</a>
+        </div>
+    </div>
+
+    <!-- ક્વિઝ વિભાગ -->
+    <div id="quizScreen">
+        <div id="wrongModeBanner" class="wrong-mode-banner">
+            <span>🎯 ખોટા પડેલા પ્રશ્નોનો ફરી ટેસ્ટ ચાલુ છે (સાચો જવાબ આપતાં યાદીમાંથી નીકળી જશે!)</span>
+            <button type="button" class="btn-exit-wrong" onclick="exitWrongMode()">મૂળ કસોટી પર પાછા જાઓ</button>
+        </div>
+
+        <div id="resumeBanner" class="resume-banner">
+            <span>🔄 અધૂરી કસોટી ત્યાંથી જ આગળ ચાલુ થઈ છે!</span>
+            <button type="button" class="btn-mini-reset" onclick="restartQuiz()">ફરી પ્રશ્ન ૧ થી શરૂ કરો</button>
+        </div>
+
+        <div class="progress-meta">
+            <span id="progText">પ્રશ્ન ૧ / ૨૫</span>
+            <span id="progPct">0%</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="question-box">
+            <span class="q-badge" id="qNumBadge">પ્રશ્ન ૧</span>
+            <div class="q-text" id="qText">પ્રશ્ન લોડ થઈ રહ્યો છે...</div>
+        </div>
+
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <div class="feedback-box" id="feedbackBox"></div>
+
+        <button type="button" class="btn-next" id="btnNext" onclick="nextQuestion()">
+            આગળનો પ્રશ્ન ➡️
+        </button>
+    </div>
+
+    <!-- પરિણામ અને અભિનંદન કાર્ડ -->
+    <div id="resultScreen">
+        <div class="cert-card">
+            <div class="cert-ribbon" id="cRibbon">🏅 ડિજિટલ અભિનંદન કાર્ડ 🏅</div>
+            <div class="cert-avatar" id="cAvatar">🦁</div>
+            <div class="cert-student-name" id="cName">વિદ્યાર્થીનું નામ</div>
+            <div class="cert-student-meta" id="cMeta">ધોરણ • શાળા • ગામ</div>
+            <div style="font-size:14px; font-weight:900; color:#7c3aed; margin-bottom:4px;" id="cQuizTitle">સામાન્ય જ્ઞાન કસોટી</div>
+            <div class="cert-stars" id="cStars">⭐⭐⭐</div>
+            <div class="cert-remark" id="cRemark">શાબાશ! ખૂબ જ ઉત્તમ પ્રદર્શન!</div>
+
+            <div class="cert-stats">
+                <div class="cert-stat-box">
+                    <div class="cert-stat-lbl">મેળવેલ ગુણ</div>
+                    <div class="cert-stat-val" id="cScore">0 / 25</div>
+                </div>
+                <div class="cert-stat-box">
+                    <div class="cert-stat-lbl">ટકાવારી</div>
+                    <div class="cert-stat-val" id="cPct">0%</div>
+                </div>
+                <div class="cert-stat-box">
+                    <div class="cert-stat-lbl">લીધેલ સમય</div>
+                    <div class="cert-stat-val" id="cTime">00:00</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="save-status" id="saveStatusBox">
+            <i class="fa-solid fa-spinner fa-spin"></i> પરિણામ સેવ થઈ રહ્યું છે...
+        </div>
+
+        <div class="result-actions">
+            <button type="button" id="btnRetakeWrong" class="btn-act btn-wrong-retest" onclick="startLastWrongRetest()">
+                🎯 ખોટા પડેલા પ્રશ્નોનો ફરી ટેસ્ટ આપો (<span id="retakeWrongCnt">0</span>)
+            </button>
+            <a href="index.html" class="btn-act btn-dash">🏠 મારા ડેશબોર્ડ પર પાછા જાઓ</a>
+            <button type="button" id="btnNextSet" class="btn-act btn-next-set" onclick="goToNextSet()">➡️ આગળનો સેટ આપો</button>
+            <button type="button" class="btn-act btn-retry" onclick="restartQuiz()">🔄 ફરી આ જ કસોટી આપો</button>
+        </div>
+
+        <button type="button" id="btnReviewToggle" class="btn-review-toggle" onclick="toggleWrongReview()">
+            🧐 ખોટા પડેલા પ્રશ્નો જુઓ (<span id="wrongCountSpan">0</span>)
+        </button>
+
+        <div id="wrongReviewBox"></div>
+    </div>
+</div>
+
+<script src="gk_data.js"></script>
+<script>
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxgW8v28rqJ_EdafPyEjoevE7DBMAz2NwHhyr-77c8vpf1ZpuSvegniYnh0G5oFIwU/exec";
+var PENDING_QUEUE_KEY = "gk_offline_pending_results_v1";
+var GUJ_DIGITS = ["૦","૧","૨","૩","૪","૫","૬","૭","૮","૯"];
+function toGuj(n) {
+    return String(n).replace(/[0-9]/g, function(d){ return GUJ_DIGITS[parseInt(d,10)]; });
+}
+
+var currentSet = null;
+var activeQuestions = [];
+var isWrongMode = false;
+var lastWrongQuestions = [];
+
+var studentInfo = { fullName: "", standard: "ધોરણ ૫", school: "", village: "", avatar: "🦁" };
+var currentIdx = 0;
+var userAnswers = [];
+var score = 0;
+var elapsedSec = 0;
+var timerHandle = null;
+var soundEnabled = true;
+var progressKey = "";
+var wrongBankKey = "";
+var isSyncingNow = false;
+
+// ==================== ૧. ઓફલાઈન ઓટો-સિંક ક્યુ (Queue) ====================
+function getPendingQueue() {
+    try { return JSON.parse(localStorage.getItem(PENDING_QUEUE_KEY) || "[]"); }
+    catch (e) { return []; }
+}
+
+function savePendingQueue(arr) {
+    try { localStorage.setItem(PENDING_QUEUE_KEY, JSON.stringify(arr)); } catch (e) {}
+    updateSyncUI();
+}
+
+function addToPendingQueue(payload) {
+    var q = getPendingQueue();
+    q.push(payload);
+    savePendingQueue(q);
+}
+
+function updateNetworkBadge() {
+    var badge = document.getElementById("netStatusBadge");
+    if (navigator.onLine) {
+        badge.className = "net-badge net-online";
+        badge.innerText = "🟢 ઓનલાઈન";
+    } else {
+        badge.className = "net-badge net-offline";
+        badge.innerText = "🔴 ઓફલાઈન મોડ";
+    }
+}
+
+function updateSyncUI() {
+    var q = getPendingQueue();
+    var btn = document.getElementById("btnManualSync");
+    var cnt = document.getElementById("pendingSyncCount");
+    if (q.length > 0) {
+        cnt.innerText = toGuj(q.length);
+        btn.style.display = "inline-flex";
+    } else {
+        btn.style.display = "none";
+    }
+}
+
+function syncPendingQueue(isManual) {
+    if (isSyncingNow) return;
+    var queue = getPendingQueue();
+    if (!queue.length) {
+        updateSyncUI();
+        return;
+    }
+    if (!navigator.onLine) {
+        if (isManual) alert("અત્યારે ઇન્ટરનેટ બંધ છે. ઇન્ટરનેટ ચાલુ થતાં જ બધા " + queue.length + " પરિણામો ઓટોમેટિક ગૂગલ શીટમાં અપડેટ થઈ જશે!");
+        return;
+    }
+
+    isSyncingNow = true;
+    var btn = document.getElementById("btnManualSync");
+    btn.disabled = true;
+    btn.innerHTML = '⏳ સિંક થાય છે...';
+
+    function sendNext(remaining) {
+        if (!remaining.length) {
+            savePendingQueue([]);
+            isSyncingNow = false;
+            btn.disabled = false;
+            btn.innerHTML = '☁️ <span id="pendingSyncCount">0</span> બાકી (સિંક કરો)';
+            updateSyncUI();
+            var sBox = document.getElementById("saveStatusBox");
+            if (sBox && document.getElementById("resultScreen").style.display === "block") {
+                sBox.className = "save-status saved";
+                sBox.innerHTML = "✅ બધા ઓફલાઈન પરિણામો ગૂગલ શીટમાં સફળતાપૂર્વક અપડેટ થઈ ગયા!";
+            }
+            return;
+        }
+
+        var item = remaining[0];
+        fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(item)
+        })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+            if (data && data.success) {
+                var rest = remaining.slice(1);
+                savePendingQueue(rest);
+                sendNext(rest);
+            } else {
+                throw new Error("Server rejected");
+            }
+        })
+        .catch(function() {
+            isSyncingNow = false;
+            btn.disabled = false;
+            btn.innerHTML = '☁️ <span id="pendingSyncCount">' + toGuj(remaining.length) + '</span> બાકી (સિંક કરો)';
+            updateSyncUI();
+        });
+    }
+
+    sendNext(queue);
+}
+
+window.addEventListener("online", function() {
+    updateNetworkBadge();
+    syncPendingQueue(false);
+});
+window.addEventListener("offline", updateNetworkBadge);
+
+// ==================== ૨. સેટ ૧ થી ૪૦ પસંદગી મેનુ ====================
+function populateSetSelector(activeSetNo) {
+    var sel = document.getElementById("setSelector");
+    if (!window.GK_QUIZ_DATA) return;
+    var html = "";
+    for (var s = 1; s <= 40; s++) {
+        var obj = window.GK_QUIZ_DATA[String(s)];
+        if (obj) {
+            var selected = (s === activeSetNo) ? " selected" : "";
+            html += '<option value="' + s + '"' + selected + '>સેટ ' + toGuj(s) + ' (' + obj.range + ')</option>';
+        }
+    }
+    sel.innerHTML = html;
+}
+
+function onSetChange() {
+    var newSetNo = parseInt(document.getElementById("setSelector").value, 10);
+    if (!window.GK_QUIZ_DATA || !window.GK_QUIZ_DATA[String(newSetNo)]) return;
+    currentSet = window.GK_QUIZ_DATA[String(newSetNo)];
+    beginQuizSession();
+}
+
+function goToNextSet() {
+    if (currentSet && currentSet.setNo < 40) {
+        var nextNo = currentSet.setNo + 1;
+        document.getElementById("setSelector").value = String(nextNo);
+        currentSet = window.GK_QUIZ_DATA[String(nextNo)];
+        beginQuizSession();
+    }
+}
+
+// ==================== ૩. ખોટા પ્રશ્નોની બેંક ====================
+function getWrongBank() {
+    if (!wrongBankKey) return [];
+    try { return JSON.parse(localStorage.getItem(wrongBankKey) || "[]"); }
+    catch (e) { return []; }
+}
+function saveWrongBank(list) {
+    if (!wrongBankKey) return;
+    try { localStorage.setItem(wrongBankKey, JSON.stringify(list)); } catch (e) {}
+    updateWrongBankBadge();
+}
+function addQuestionToWrongBank(qObj) {
+    var bank = getWrongBank();
+    if (!bank.some(function(item) { return item.id === qObj.id; })) {
+        bank.push(qObj);
+        saveWrongBank(bank);
+    }
+}
+function removeQuestionFromWrongBank(qId) {
+    var bank = getWrongBank();
+    var updated = bank.filter(function(item) { return item.id !== qId; });
+    if (updated.length !== bank.length) saveWrongBank(updated);
+}
+function updateWrongBankBadge() {
+    var bank = getWrongBank();
+    var btn = document.getElementById("btnTopWrongBank");
+    var cnt = document.getElementById("topWrongBankCount");
+    if (bank.length > 0 && !isWrongMode) {
+        cnt.innerText = toGuj(bank.length);
+        btn.style.display = "inline-flex";
+    } else {
+        btn.style.display = "none";
+    }
+}
+
+// ==================== ૪. અવાજ, Confetti અને ટાઈમર ====================
+var audioCtx = null;
+function playTone(isGood) {
+    if (!soundEnabled) return;
+    try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (isGood) {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+            osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.09);
+            osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.18);
+            gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.35);
+        } else {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(260, audioCtx.currentTime);
+            osc.frequency.setValueAtTime(200, audioCtx.currentTime + 0.12);
+            gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.28);
+        }
+    } catch (e) {}
+}
+
+function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById("soundIcon").className = soundEnabled ? "fa-solid fa-volume-high" : "fa-solid fa-volume-xmark";
+}
+
+function launchConfetti(count) {
+    var canvas = document.getElementById("confettiCanvas");
+    var ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    var colors = ["#f59e0b", "#10b981", "#3b82f6", "#ec4899", "#8b5cf6", "#fde047"];
+    var pieces = [];
+    for (var i = 0; i < (count || 45); i++) {
+        pieces.push({
+            x: Math.random() * canvas.width, y: -10 - Math.random() * 80,
+            w: 7 + Math.random() * 6, h: 5 + Math.random() * 5,
+            vx: (Math.random() - 0.5) * 5, vy: 3 + Math.random() * 4.5,
+            rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 10,
+            color: colors[Math.floor(Math.random() * colors.length)]
+        });
+    }
+    var frames = 0;
+    function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(function(p) {
+            p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+            ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+        });
+        frames++;
+        if (frames < 75) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    requestAnimationFrame(tick);
+}
+
+function formatTime(sec) {
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+function startTimer() {
+    stopTimer();
+    document.getElementById("liveTimer").innerText = formatTime(elapsedSec);
+    timerHandle = setInterval(function() {
+        elapsedSec++;
+        document.getElementById("liveTimer").innerText = formatTime(elapsedSec);
+    }, 1000);
+}
+function stopTimer() { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } }
+
+function saveProgress() {
+    if (!progressKey || isWrongMode) return;
+    try {
+        localStorage.setItem(progressKey, JSON.stringify({
+            currentIdx: currentIdx, userAnswers: userAnswers, score: score, elapsedSec: elapsedSec
+        }));
+    } catch (e) {}
+}
+function clearProgress() { if (progressKey) localStorage.removeItem(progressKey); }
+
+// ==================== ૫. ક્વિઝ શરૂઆત અને સંચાલન ====================
+function initStudentAndSet() {
+    updateNetworkBadge();
+    updateSyncUI();
+
+    var params = new URLSearchParams(window.location.search);
+    var setNo = parseInt(params.get("set") || "1", 10);
+    if (isNaN(setNo) || setNo < 1 || setNo > 40) setNo = 1;
+
+    if (!window.GK_QUIZ_DATA || !window.GK_QUIZ_DATA[String(setNo)]) {
+        document.getElementById("qText").innerText = "ક્ષમા કરશો! gk_data.js ફાઈલ આ જ ફોલ્ડરમાં હોવી જરૂરી છે.";
+        return;
+    }
+    currentSet = window.GK_QUIZ_DATA[String(setNo)];
+    populateSetSelector(setNo);
+
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem("kids_portal_student") || "null"); } catch (e) {}
+
+    studentInfo.fullName = params.get("name") || (saved && saved.fullName) || "";
+    studentInfo.standard = params.get("std") || (saved && saved.standard) || "ધોરણ ૫";
+    studentInfo.school = params.get("school") || (saved && saved.school) || "";
+    studentInfo.village = params.get("village") || (saved && saved.village) || "";
+    studentInfo.avatar = (saved && saved.avatar) || "🦁";
+
+    // જો ઇન્ટરનેટ ચાલુ હોય અને જૂના ઓફલાઈન પરિણામો બાકી હોય તો તરત જ ઓટો-સિંક શરૂ કરો
+    if (navigator.onLine) syncPendingQueue(false);
+
+    if (!studentInfo.fullName) {
+        openGuestModal();
+        return;
+    }
+    beginQuizSession();
+}
+
+function openGuestModal() {
+    stopTimer();
+    document.getElementById("guestNameInput").value = studentInfo.fullName || "";
+    if (studentInfo.standard) document.getElementById("guestStdInput").value = studentInfo.standard;
+    document.getElementById("quizScreen").style.display = "none";
+    document.getElementById("resultScreen").style.display = "none";
+    document.getElementById("guestModal").style.display = "block";
+}
+
+function startAsGuest() {
+    var n = document.getElementById("guestNameInput").value.trim();
+    var std = document.getElementById("guestStdInput").value;
+    if (!n) { alert("કૃપા કરીને વિદ્યાર્થીનું નામ લખો."); return; }
+    studentInfo.fullName = n;
+    studentInfo.standard = std;
+    try { localStorage.setItem("kids_portal_student", JSON.stringify(studentInfo)); } catch (e) {}
+    document.getElementById("guestModal").style.display = "none";
+    beginQuizSession();
+}
+
+function beginQuizSession() {
+    isWrongMode = false;
+    activeQuestions = currentSet.questions.slice();
+
+    document.getElementById("quizTitle").innerText = currentSet.title;
+    document.getElementById("quizRange").innerText = currentSet.range + " • ધોરણ ૫ થી ૮";
+    document.getElementById("stTestId").innerText = currentSet.testId;
+    document.title = currentSet.title + " - બાળ આનંદ શાળા પોર્ટલ";
+
+    document.getElementById("stAvatar").innerText = studentInfo.avatar;
+    document.getElementById("stName").innerText = studentInfo.fullName;
+    document.getElementById("stStd").innerText = studentInfo.standard;
+
+    var cleanName = studentInfo.fullName.toLowerCase().replace(/\s+/g, "_");
+    progressKey = "gk_prog_" + cleanName + "_set" + currentSet.setNo;
+    wrongBankKey = "gk_wrong_bank_" + cleanName;
+
+    document.getElementById("wrongModeBanner").style.display = "none";
+    updateWrongBankBadge();
+
+    var savedProg = null;
+    try { savedProg = JSON.parse(localStorage.getItem(progressKey) || "null"); } catch (e) {}
+
+    if (savedProg && savedProg.currentIdx > 0 && savedProg.currentIdx < activeQuestions.length) {
+        currentIdx = savedProg.currentIdx;
+        userAnswers = savedProg.userAnswers || [];
+        score = savedProg.score || 0;
+        elapsedSec = savedProg.elapsedSec || 0;
+        document.getElementById("resumeBanner").style.display = "flex";
+    } else {
+        currentIdx = 0; userAnswers = []; score = 0; elapsedSec = 0;
+        document.getElementById("resumeBanner").style.display = "none";
+    }
+
+    document.getElementById("liveScore").innerText = score;
+    document.getElementById("guestModal").style.display = "none";
+    document.getElementById("resultScreen").style.display = "none";
+    document.getElementById("quizScreen").style.display = "block";
+    startTimer();
+    renderQuestion();
+}
+
+function startWrongQuiz(qList, titleText) {
+    if (!qList || !qList.length) { alert("ખોટા પ્રશ્નોની યાદી ખાલી છે! શાબાશ!"); return; }
+    isWrongMode = true;
+    activeQuestions = qList.slice();
+    currentIdx = 0; userAnswers = []; score = 0; elapsedSec = 0;
+
+    document.getElementById("quizTitle").innerText = titleText || "🎯 ખોટા પડેલા પ્રશ્નોનો ફરી ટેસ્ટ";
+    document.getElementById("quizRange").innerText = "કુલ " + toGuj(activeQuestions.length) + " પ્રશ્નો • પ્રેક્ટિસ મોડ";
+    document.getElementById("stTestId").innerText = "RETEST";
+    document.getElementById("resumeBanner").style.display = "none";
+    document.getElementById("wrongModeBanner").style.display = "flex";
+    updateWrongBankBadge();
+
+    document.getElementById("liveScore").innerText = 0;
+    document.getElementById("resultScreen").style.display = "none";
+    document.getElementById("quizScreen").style.display = "block";
+    startTimer();
+    renderQuestion();
+}
+
+function startLastWrongRetest() { startWrongQuiz(lastWrongQuestions, "🎯 ખોટા પડેલા પ્રશ્નોનો ફરી ટેસ્ટ"); }
+function startAllWrongBankTest() { startWrongQuiz(getWrongBank(), "🎯 મારા બધા ખોટા પ્રશ્નોનો ટેસ્ટ"); }
+function exitWrongMode() { beginQuizSession(); }
+
+function renderQuestion() {
+    var total = activeQuestions.length;
+    var qObj = activeQuestions[currentIdx];
+
+    var pct = Math.round((currentIdx / total) * 100);
+    document.getElementById("progText").innerText = "પ્રશ્ન " + toGuj(currentIdx + 1) + " / " + toGuj(total);
+    document.getElementById("progPct").innerText = pct + "%";
+    document.getElementById("progressFill").style.width = pct + "%";
+
+    document.getElementById("qNumBadge").innerText = "પ્રશ્ન " + toGuj(qObj.id);
+    document.getElementById("qText").innerText = qObj.q;
+
+    var fb = document.getElementById("feedbackBox");
+    fb.className = "feedback-box"; fb.innerText = "";
+
+    var btnNext = document.getElementById("btnNext");
+    btnNext.style.display = "none";
+    btnNext.innerHTML = (currentIdx === total - 1) ? "🎉 પરિણામ જુઓ" : "આગળનો પ્રશ્ન ➡️";
+
+    var letters = ["A", "B", "C", "D"];
+    var grid = document.getElementById("optionsGrid");
+    grid.innerHTML = "";
+    qObj.o.forEach(function(optText, idx) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.innerHTML = '<span class="opt-letter">' + letters[idx] + '</span><span>' + optText + '</span>';
+        btn.onclick = function() { selectOption(idx); };
+        grid.appendChild(btn);
+    });
+}
+
+function selectOption(chosenIdx) {
+    var qObj = activeQuestions[currentIdx];
+    var btns = document.querySelectorAll("#optionsGrid .opt-btn");
+    btns.forEach(function(b) { b.disabled = true; });
+
+    var isRight = (chosenIdx === qObj.a);
+    btns[qObj.a].classList.add("correct");
+    if (!isRight) btns[chosenIdx].classList.add("wrong");
+
+    var fb = document.getElementById("feedbackBox");
+    if (isRight) {
+        score++;
+        document.getElementById("liveScore").innerText = score;
+        if (isWrongMode) {
+            removeQuestionFromWrongBank(qObj.id);
+            fb.innerText = "🌟 શાબાશ! હવે આ પ્રશ્ન સાચો પડ્યો અને ખોટા પ્રશ્નોની યાદીમાંથી નીકળી ગયો!";
+        } else {
+            var cheers = ["🌟 શાબાશ! એકદમ સાચો જવાબ!", "🎉 વાહ! ખૂબ સરસ!", "👏 સુપર! સાચો જવાબ!"];
+            fb.innerText = cheers[currentIdx % cheers.length];
+        }
+        fb.className = "feedback-box ok";
+        playTone(true);
+        launchConfetti(28);
+    } else {
+        addQuestionToWrongBank(qObj);
+        fb.innerText = "💡 સાચો જવાબ: (" + ["A","B","C","D"][qObj.a] + ") " + qObj.o[qObj.a];
+        fb.className = "feedback-box no";
+        playTone(false);
+    }
+
+    userAnswers.push({ qIndex: currentIdx, chosen: chosenIdx, correct: qObj.a });
+    document.getElementById("btnNext").style.display = "flex";
+    saveProgress();
+}
+
+function nextQuestion() {
+    currentIdx++;
+    if (currentIdx < activeQuestions.length) {
+        saveProgress();
+        renderQuestion();
+    } else {
+        finishQuiz();
+    }
+}
+
+function finishQuiz() {
+    stopTimer();
+    if (!isWrongMode) clearProgress();
+
+    var total = activeQuestions.length;
+    var pct = Math.round((score / total) * 100);
+    var timeStr = formatTime(elapsedSec);
+
+    document.getElementById("quizScreen").style.display = "none";
+    document.getElementById("resultScreen").style.display = "block";
+
+    document.getElementById("cRibbon").innerText = isWrongMode ? "🎯 ખોટા પ્રશ્નોનો રિટેસ્ટ પૂર્ણ 🎯" : "🏅 ડિજિટલ અભિનંદન કાર્ડ 🏅";
+    document.getElementById("cAvatar").innerText = studentInfo.avatar;
+    document.getElementById("cName").innerText = studentInfo.fullName;
+    var metaParts = [studentInfo.standard, studentInfo.school, studentInfo.village].filter(Boolean);
+    document.getElementById("cMeta").innerText = metaParts.join(" • ");
+    document.getElementById("cQuizTitle").innerText = isWrongMode ? "ખોટા પડેલા પ્રશ્નોનો પ્રેક્ટિસ ટેસ્ટ" : currentSet.title;
+
+    document.getElementById("cScore").innerText = toGuj(score) + " / " + toGuj(total);
+    document.getElementById("cPct").innerText = pct + "%";
+    document.getElementById("cTime").innerText = timeStr;
+
+    if (pct >= 80) {
+        document.getElementById("cStars").innerText = "⭐⭐⭐";
+        document.getElementById("cRemark").innerText = "🏆 વાહ! સુપરસ્ટાર પ્રદર્શન!";
+        launchConfetti(90);
+    } else if (pct >= 50) {
+        document.getElementById("cStars").innerText = "⭐⭐";
+        document.getElementById("cRemark").innerText = "👏 ખૂબ સરસ! આમ જ આગળ વધો!";
+        launchConfetti(50);
+    } else {
+        document.getElementById("cStars").innerText = "⭐";
+        document.getElementById("cRemark").innerText = "💪 સરસ પ્રયાસ! ફરી પ્રેક્ટિસ કરો!";
+    }
+
+    var nextBtn = document.getElementById("btnNextSet");
+    nextBtn.style.display = (currentSet.setNo < 40) ? "inline-flex" : "none";
+
+    var wrongItems = userAnswers.filter(function(a) { return a.chosen !== a.correct; });
+    lastWrongQuestions = wrongItems.map(function(item) { return activeQuestions[item.qIndex]; });
+
+    var btnRetakeWrong = document.getElementById("btnRetakeWrong");
+    document.getElementById("retakeWrongCnt").innerText = toGuj(lastWrongQuestions.length);
+    btnRetakeWrong.style.display = (lastWrongQuestions.length > 0) ? "inline-flex" : "none";
+
+    document.getElementById("wrongCountSpan").innerText = toGuj(wrongItems.length);
+    var reviewBox = document.getElementById("wrongReviewBox");
+    reviewBox.style.display = "none";
+
+    if (wrongItems.length === 0) {
+        document.getElementById("btnReviewToggle").style.display = "none";
+        reviewBox.style.display = "block";
+        reviewBox.innerHTML = '<div class="save-status saved" style="margin-top:8px;">🏆 અભિનંદન! તમારા બધા જ પ્રશ્નો એકદમ સાચા પડ્યા છે!</div>';
+    } else {
+        document.getElementById("btnReviewToggle").style.display = "block";
+        var letters = ["A","B","C","D"];
+        reviewBox.innerHTML = wrongItems.map(function(item) {
+            var qObj = activeQuestions[item.qIndex];
+            return '<div class="wrong-item">' +
+                '<div class="wrong-q">' + toGuj(qObj.id) + '. ' + qObj.q + '</div>' +
+                '<div class="wrong-ans-line">❌ તમારો જવાબ: (' + letters[item.chosen] + ') ' + qObj.o[item.chosen] + '</div>' +
+                '<div class="right-ans-line">✅ સાચો જવાબ: (' + letters[item.correct] + ') ' + qObj.o[item.correct] + '</div>' +
+            '</div>';
+        }).join("");
+    }
+
+    updateWrongBankBadge();
+
+    var box = document.getElementById("saveStatusBox");
+    if (isWrongMode) {
+        var remCount = getWrongBank().length;
+        box.className = "save-status saved";
+        box.innerHTML = "✅ પ્રેક્ટિસ રિટેસ્ટ પૂર્ણ! હવે તમારી ખોટા પ્રશ્નોની યાદીમાં <strong>" + toGuj(remCount) + "</strong> પ્રશ્નો બાકી છે.";
+    } else {
+        var payload = {
+            action: "saveResult",
+            fullName: studentInfo.fullName,
+            standard: studentInfo.standard,
+            school: studentInfo.school,
+            village: studentInfo.village,
+            testId: currentSet.testId,
+            subject: currentSet.subject,
+            title: currentSet.title,
+            score: String(score),
+            totalMarks: String(total),
+            percentage: String(pct),
+            timeTaken: timeStr
+        };
+        submitOrQueueResult(payload);
+    }
+}
+
+function submitOrQueueResult(payload) {
+    var box = document.getElementById("saveStatusBox");
+
+    if (!navigator.onLine) {
+        addToPendingQueue(payload);
+        box.className = "save-status offline";
+        box.innerHTML = "💾 ઓફલાઈન સેવ થઈ ગયું! ઇન્ટરનેટ ચાલુ થતાં જ ગૂગલ શીટમાં ઓટોમેટિક અપડેટ થઈ જશે.";
+        return;
+    }
+
+    box.className = "save-status";
+    box.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> પરિણામ ગૂગલ શીટમાં સેવ થઈ રહ્યું છે...';
+
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+        if (data && data.success) {
+            box.className = "save-status saved";
+            box.innerHTML = "✅ પરિણામ તમારા ડેશબોર્ડ અને ગૂગલ શીટમાં સુરક્ષિત સેવ થઈ ગયું!";
+            syncPendingQueue(false);
+        } else {
+            throw new Error("Save failed");
+        }
+    })
+    .catch(function() {
+        addToPendingQueue(payload);
+        box.className = "save-status offline";
+        box.innerHTML = "💾 કનેક્શન ન મળવાથી ઓફલાઈન સેવ કર્યું છે. નેટ આવતાં જ ઓટોમેટિક ગૂગલ શીટમાં અપડેટ થઈ જશે!";
+    });
+}
+
+function toggleWrongReview() {
+    var box = document.getElementById("wrongReviewBox");
+    box.style.display = (box.style.display === "block") ? "none" : "block";
+}
+
+function restartQuiz() {
+    clearProgress();
+    beginQuizSession();
+}
+
+window.addEventListener("DOMContentLoaded", initStudentAndSet);
+</script>
+</body>
+</html>
