@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>૧ થી ૧૦૦ જાદુઈ એકડા લેબ - બાળ આનંદ પોર્ટલ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f1f5f9;
+            --container-bg: #ffffff;
+            --card-bg: #ffffff;
+            --inner-box: #f8fafc;
+            --text-color: #0f172a;
+            --text-muted: #64748b;
+            --heading-color: #1e3a8a;
+            --border-color: #e2e8f0;
+            --cell-bg: #ffffff;
+            --shadow-md: 0 10px 25px -3px rgba(37, 99, 235, 0.12);
+        }
+        body.dark-mode {
+            --bg-color: #060913;
+            --container-bg: #0b1120;
+            --card-bg: #111a2e;
+            --inner-box: #17223b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --heading-color: #93c5fd;
+            --border-color: #1e293b;
+            --cell-bg: #16213a;
+            --shadow-md: 0 10px 25px -3px rgba(0, 0, 0, 0.6);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Noto Sans Gujarati', 'Shruti', 'Nirmala UI', sans-serif;
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 45%, #f472b6 100%);
+            background-attachment: fixed;
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 14px;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark-mode { background: #060913; }
+
+        .wrapper {
+            width: 100%;
+            max-width: 1220px;
+            background: var(--container-bg);
+            border: 4px solid #fde047;
+            border-radius: 26px;
+            padding: 20px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        @media (max-width: 640px) {
+            body { padding: 8px; }
+            .wrapper { padding: 12px; border-radius: 18px; gap: 12px; }
+        }
+
+        /* ટોપ બાર */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 3px dashed var(--border-color);
+        }
+        .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .nav-btn {
+            padding: 8px 13px;
+            border-radius: 14px;
+            border: 2px solid var(--border-color);
+            background: var(--inner-box);
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+        .nav-btn:hover { border-color: #7c3aed; }
+        .page-title {
+            font-size: 21px;
+            font-weight: 900;
+            color: var(--heading-color);
+        }
+        .stu-pill {
+            background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe;
+            padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 900;
+        }
+        .net-pill {
+            padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 900;
+        }
+        .net-online { background: #dcfce7; color: #15803d; border: 1.5px solid #86efac; }
+        .net-offline { background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; }
+
+        /* મુખ્ય લેઆઉટ */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 18px;
+            align-items: start;
+        }
+        @media (max-width: 960px) { .main-layout { grid-template-columns: 1fr; } }
+
+        .panel-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ૧ થી ૧૦૦ ગ્રિડ (ઊભા એકડા) */
+        .grid-100 {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            grid-template-rows: repeat(10, 1fr);
+            grid-auto-flow: column;
+            gap: 6px;
+        }
+        @media (max-width: 520px) { .grid-100 { gap: 3px; } }
+
+        .num-cell {
+            aspect-ratio: 1 / 1;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            background: var(--cell-bg);
+            color: var(--text-color);
+            font-size: 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            user-select: none;
+            transition: transform 0.25s, background 0.25s, border-color 0.25s, opacity 0.25s, color 0.25s;
+        }
+        @media (max-width: 520px) {
+            .num-cell { font-size: 12px; border-radius: 7px; border-width: 1.5px; }
+        }
+        .num-cell:hover { transform: scale(1.1); border-color: #7c3aed; z-index: 3; }
+        .num-cell.selected { box-shadow: 0 0 0 3px #f59e0b; z-index: 4; }
+        .num-cell.dim { opacity: 0.22; transform: scale(0.92); }
+        .num-cell.crossed {
+            opacity: 0.24; transform: scale(0.88); text-decoration: line-through;
+            background: rgba(239, 68, 68, 0.12); color: #ef4444;
+        }
+        .num-cell.lit-prime { background: linear-gradient(135deg, #7c3aed, #ec4899); color: #fff; border-color: transparent; transform: scale(1.06); z-index: 2; }
+        .num-cell.lit-blue { background: linear-gradient(135deg, #2563eb, #06b6d4); color: #fff; border-color: transparent; transform: scale(1.05); z-index: 2; }
+        .num-cell.lit-green { background: linear-gradient(135deg, #10b981, #059669); color: #fff; border-color: transparent; transform: scale(1.05); z-index: 2; }
+        .num-cell.lit-amber { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; border-color: transparent; transform: scale(1.06); z-index: 2; }
+        .num-cell.pop { animation: popBounce 0.4s ease; }
+        @keyframes popBounce { 0% { transform: scale(0.75); } 55% { transform: scale(1.18); } 100% { transform: scale(1.06); } }
+
+        .cell-badge {
+            position: absolute; top: -4px; right: -4px;
+            background: #fde047; color: #451a03; font-size: 9px; font-weight: 900;
+            padding: 1px 4px; border-radius: 6px; border: 1px solid #b45309; line-height: 1.1;
+        }
+
+        .sec-label { font-size: 13.5px; font-weight: 900; color: var(--heading-color); margin-bottom: 6px; }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 7px; }
+        .mode-btn {
+            padding: 8px 12px; border-radius: 10px; border: 2px solid var(--border-color);
+            background: var(--inner-box); color: var(--text-color);
+            font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+            transition: all 0.18s;
+        }
+        .mode-btn:hover { border-color: #7c3aed; transform: translateY(-1px); }
+        .mode-btn.active {
+            background: linear-gradient(135deg, #7c3aed, #ec4899); color: #fff; border-color: transparent;
+        }
+        .mode-btn.sm { padding: 6px 10px; min-width: 36px; text-align: center; }
+
+        .magic-run-btn {
+            padding: 11px 14px; border-radius: 12px; border: none;
+            background: linear-gradient(135deg, #f59e0b, #ec4899); color: #fff;
+            font-family: inherit; font-size: 13.5px; font-weight: 900; cursor: pointer;
+            transition: transform 0.2s; width: 100%;
+        }
+        .magic-run-btn:hover { transform: translateY(-2px); }
+        .magic-run-btn.blue { background: linear-gradient(135deg, #2563eb, #10b981); }
+
+        .info-box {
+            background: var(--inner-box); border-left: 5px solid #7c3aed;
+            border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.65; font-weight: 700;
+        }
+        .highlight-chip {
+            display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 8px;
+            background: rgba(124, 58, 237, 0.14); color: #7c3aed; font-weight: 900; font-size: 13.5px;
+        }
+        body.dark-mode .highlight-chip { color: #d8b4fe; }
+
+        .kid-tip {
+            background: rgba(245, 158, 11, 0.12); border: 1.5px solid rgba(245, 158, 11, 0.45);
+            border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 700; line-height: 1.6;
+        }
+
+        .inspector-bar {
+            background: var(--inner-box); border: 2px solid var(--border-color);
+            border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px;
+        }
+        .insp-num {
+            width: 48px; height: 48px; border-radius: 14px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff;
+            font-size: 21px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .insp-details { flex: 1; font-size: 13px; font-weight: 700; line-height: 1.55; }
+
+        .footer-note {
+            text-align: center; font-size: 12px; font-weight: 700; color: var(--text-muted);
+            padding-top: 10px; border-top: 2px dashed var(--border-color);
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <header class="top-bar">
+        <div class="top-actions">
+            <a href="maths.html" class="nav-btn">⬅️ જાદુઈ ગણિત</a>
+            <a href="index.html" class="nav-btn">🏠 ડેશબોર્ડ</a>
+        </div>
+        <div class="page-title">🔢 ૧ થી ૧૦૦ જાદુઈ એકડા લેબ</div>
+        <div class="top-actions">
+            <span id="stuPill" class="stu-pill">🦁 વિદ્યાર્થી</span>
+            <span id="netBadge" class="net-pill net-online">🟢 ઓનલાઈન</span>
+            <button class="nav-btn" id="themeBtn" onclick="switchTheme()">🌙 ડાર્ક</button>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        <!-- ડાબી બાજુ: ૧ થી ૧૦૦ નો જાદુઈ ચાર્ટ -->
+        <section class="panel-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <span style="font-size:14px; font-weight:900; color:var(--heading-color);">
+                    📋 ૧ થી ૧૦૦ નો મેજિક ચાર્ટ (કોઈ પણ અંક પર ક્લિક કરો)
+                </span>
+                <button class="mode-btn sm" onclick="resetGrid()">🔄 રીસેટ</button>
+            </div>
+
+            <div class="grid-100" id="grid100"></div>
+
+            <!-- કોઈ પણ અંકની માહિતી -->
+            <div class="inspector-bar">
+                <div class="insp-num" id="inspNum">2</div>
+                <div class="insp-details" id="inspDetails">
+                    <strong>સંખ્યા 2:</strong> સૌથી નાની અને એકમાત્ર બેકી અવિભાજ્ય સંખ્યા! | અવયવો: 1, 2 | વર્ગ: 4 | ઘન: 8
+                </div>
+            </div>
+        </section>
+
+        <!-- જમણી બાજુ: જાદુઈ બટન્સ અને સમજૂતી -->
+        <aside class="panel-card">
+            <div>
+                <div class="sec-label">✨ ૧. લાઈવ જાદુઈ એનિમેશન (ચલાવીને જુઓ!)</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <button class="magic-run-btn" onclick="runSieveAnimation()">🪄 અવિભાજ્યની ચાળણી</button>
+                    <button class="magic-run-btn blue" onclick="runGaussAnimation()">➕ ૧ થી ૧૦૦ નો સરવાળો</button>
+                </div>
+            </div>
+
+            <div>
+                <div class="sec-label">🎨 ૨. સંખ્યાના પ્રકારો (એક ક્લિકમાં જુઓ)</div>
+                <div class="btn-group" id="typeBtns">
+                    <button class="mode-btn" onclick="showMode('prime', this)">અવિભાજ્ય (25)</button>
+                    <button class="mode-btn" onclick="showMode('composite', this)">વિભાજ્ય (74)</button>
+                    <button class="mode-btn" onclick="showMode('twin', this)">જોડિયા અવિભાજ્ય</button>
+                    <button class="mode-btn" onclick="showMode('even', this)">બેકી (50)</button>
+                    <button class="mode-btn" onclick="showMode('odd', this)">એકી (50)</button>
+                    <button class="mode-btn" onclick="showMode('square', this)">પૂર્ણવર્ગ (10)</button>
+                    <button class="mode-btn" onclick="showMode('cube', this)">પૂર્ણઘન (4)</button>
+                    <button class="mode-btn" onclick="showMode('triangular', this)">ત્રિકોણીય સંખ્યા</button>
+                </div>
+            </div>
+
+            <div>
+                <div class="sec-label">⚡ ૩. ઘડિયા અને ભાગાકારની પેટર્ન</div>
+                <div class="btn-group" id="multBtns"></div>
+            </div>
+
+            <div>
+                <div class="sec-label">🔍 ૪. ૧ થી ૧૦૦ માં આ અંક કેટલી વાર આવે?</div>
+                <div class="btn-group" id="digitBtns"></div>
+            </div>
+
+            <div class="info-box" id="magicInfo">
+                <strong>સ્વાગત છે!</strong> ઉપરનું કોઈ પણ જાદુઈ બટન દબાવો અને ૧ થી ૧૦૦ ના અંકોમાં છુપાયેલો જાદુ લાઈવ જુઓ!
+            </div>
+
+            <div class="kid-tip" id="kidTipBox">
+                💡 <strong>ખાસ જાણવા જેવું:</strong> સંખ્યા <strong>1</strong> એ ના તો અવિભાજ્ય છે, ના તો વિભાજ્ય — તે <strong>વિશિષ્ટ (તટસ્થ)</strong> સંખ્યા છે!
+            </div>
+        </aside>
+    </div>
+
+    <footer class="footer-note">
+        બાળ આનંદ શાળા પોર્ટલ | ૧ થી ૧૦૦ જાદુઈ એકડા લેબ (ધોરણ ૫ થી ૮)
+    </footer>
+</div>
+
+<script>
+const PRIMES = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
+const TWIN_PRIMES = [3,5,7,11,13,17,19,29,31,41,43,59,61,71,73];
+const SQUARES = [1,4,9,16,25,36,49,64,81,100];
+const CUBES = [1,8,27,64];
+const TRIANGULAR = [1,3,6,10,15,21,28,36,45,55,66,78,91];
+let animTimers = [];
+
+function clearAnims() { animTimers.forEach(t => clearTimeout(t)); animTimers = []; }
+
+function updateNetworkUI() {
+    const el = document.getElementById("netBadge");
+    if (!el) return;
+    const online = navigator.onLine;
+    el.className = "net-pill " + (online ? "net-online" : "net-offline");
+    el.innerText = online ? "🟢 ઓનલાઈન" : "🔴 ઓફલાઈન";
+}
+
+function switchTheme() {
+    const isDark = document.body.classList.toggle("dark-mode");
+    localStorage.setItem("magic_maths_theme", isDark ? "dark" : "light");
+    document.getElementById("themeBtn").innerText = isDark ? "☀️ લાઈટ" : "🌙 ડાર્ક";
+}
+
+function clearActiveButtons() {
+    document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+}
+
+function buildGrid() {
+    let html = "";
+    for (let i = 1; i <= 100; i++) {
+        html += `<div class="num-cell" id="cell-${i}" onclick="inspectNumber(${i})">${i}</div>`;
+    }
+    document.getElementById("grid100").innerHTML = html;
+
+    let mHtml = "";
+    for (let m = 2; m <= 11; m++) mHtml += `<button class="mode-btn sm" onclick="showMultiples(${m}, this)">${m}</button>`;
+    document.getElementById("multBtns").innerHTML = mHtml;
+
+    let dHtml = "";
+    for (let d = 0; d <= 9; d++) dHtml += `<button class="mode-btn sm" onclick="showDigitCount(${d}, this)">${d}</button>`;
+    document.getElementById("digitBtns").innerHTML = dHtml;
+}
+
+function resetGrid(keepBtn = false) {
+    clearAnims();
+    if (!keepBtn) clearActiveButtons();
+    for (let i = 1; i <= 100; i++) {
+        const el = document.getElementById(`cell-${i}`);
+        el.className = "num-cell";
+        el.innerHTML = i;
+    }
+    if (!keepBtn) {
+        document.getElementById("magicInfo").innerHTML = "<strong>ચાર્ટ રીસેટ થયો!</strong> કોઈ પણ બટન દબાવો અથવા કોઈ સંખ્યા પર ક્લિક કરો.";
+    }
+}
+
+function runSieveAnimation() {
+    resetGrid();
+    const info = document.getElementById("magicInfo");
+    const tip = document.getElementById("kidTipBox");
+
+    info.innerHTML = `<strong>🔍 ચાળણી શરૂ...</strong> પહેલા <strong>1</strong> ને અલગ કરીએ (1 અવિભાજ્ય નથી).`;
+    document.getElementById("cell-1").classList.add("crossed");
+
+    const steps = [
+        { p: 2, msg: "પગલું ૧: <strong>2</strong> અવિભાજ્ય છે! તેના ઘડિયાની સંખ્યાઓ (4, 6, 8...) કપાઈ રહી છે..." },
+        { p: 3, msg: "પગલું ૨: <strong>3</strong> અવિભાજ્ય છે! તેના ઘડિયાની સંખ્યાઓ (6, 9, 12...) કપાઈ રહી છે..." },
+        { p: 5, msg: "પગલું ૩: <strong>5</strong> અવિભાજ્ય છે! તેના ઘડિયાની સંખ્યાઓ (10, 15, 25...) કપાઈ રહી છે..." },
+        { p: 7, msg: "પગલું ૪: <strong>7</strong> અવિભાજ્ય છે! તેના ઘડિયાની સંખ્યાઓ (49, 77, 91...) કપાઈ રહી છે..." }
+    ];
+
+    let delay = 600;
+    steps.forEach(st => {
+        animTimers.push(setTimeout(() => {
+            info.innerHTML = st.msg;
+            document.getElementById(`cell-${st.p}`).classList.add("lit-prime", "pop");
+            let subDelay = 40;
+            for (let m = st.p * 2; m <= 100; m += st.p) {
+                const mc = document.getElementById(`cell-${m}`);
+                if (!mc.classList.contains("crossed")) {
+                    animTimers.push(setTimeout(() => mc.classList.add("crossed"), subDelay));
+                    subDelay += 16;
+                }
+            }
+        }, delay));
+        delay += 1250;
+    });
+
+    animTimers.push(setTimeout(() => {
+        PRIMES.forEach((p, idx) => {
+            animTimers.push(setTimeout(() => {
+                const el = document.getElementById(`cell-${p}`);
+                el.classList.remove("crossed");
+                el.classList.add("lit-prime", "pop");
+            }, idx * 40));
+        });
+        info.innerHTML = `
+            <strong>✨ જાદુ પૂરો! કુલ ૨૫ અવિભાજ્ય સંખ્યાઓ મળી ગઈ!</strong><br>
+            ૧ થી ૫૦ માં = <strong>15</strong> | ૫૧ થી ૧૦૦ માં = <strong>10</strong><br>
+            <span class="highlight-chip">કુલ અવિભાજ્ય = 25 | સરવાળો = 1060</span>
+        `;
+        tip.innerHTML = `🌟 <strong>મજેદાર વાત:</strong> ફક્ત 2, 3, 5 અને 7 ના ઘડિયા કાઢવાથી ૧ થી ૧૦૦ ની બધી ૨૫ અવિભાજ્ય સંખ્યાઓ મળી જાય છે!`;
+    }, delay + 150));
+}
+
+function runGaussAnimation() {
+    resetGrid();
+    const info = document.getElementById("magicInfo");
+    const tip = document.getElementById("kidTipBox");
+
+    for (let i = 1; i <= 100; i++) document.getElementById(`cell-${i}`).classList.add("dim");
+    info.innerHTML = `<strong>✨ જાદુઈ જોડીઓ બની રહી છે...</strong> પહેલો અને છેલ્લો અંક જોડો: 1+100 = 101, 2+99 = 101...`;
+
+    for (let pair = 1; pair <= 50; pair++) {
+        animTimers.push(setTimeout(() => {
+            const left = document.getElementById(`cell-${pair}`);
+            const right = document.getElementById(`cell-${101 - pair}`);
+            const colorCls = pair % 2 === 0 ? "lit-blue" : "lit-green";
+            left.classList.remove("dim"); right.classList.remove("dim");
+            left.classList.add(colorCls, "pop"); right.classList.add(colorCls, "pop");
+
+            if (pair <= 5 || pair === 50) {
+                info.innerHTML = `
+                    જોડી ${pair}: <strong>${pair} + ${101 - pair} = 101</strong><br>
+                    આવી કુલ <strong>50 જોડીઓ</strong> × 101 = <span class="highlight-chip">કુલ સરવાળો = 5050</span>
+                `;
+            }
+        }, pair * 55));
+    }
+    tip.innerHTML = `⚡ <strong>સરળ સૂત્ર:</strong> 1 થી n સુધીનો સરવાળો = <strong>n(n + 1) ÷ 2</strong> = (100 × 101) ÷ 2 = <strong>5050</strong>.`;
+}
+
+function showMode(mode, btn) {
+    resetGrid(true);
+    clearActiveButtons();
+    if (btn) btn.classList.add("active");
+
+    let list = [], cls = "lit-prime", title = "", desc = "", chip = "", tip = "";
+    if (mode === "prime") {
+        list = PRIMES; cls = "lit-prime";
+        title = "અવિભાજ્ય સંખ્યાઓ";
+        desc = "જેના ફક્ત ૨ જ ભાગ પડે (1 અને સંખ્યા પોતે). 1 થી 50 માં 15 અને 51 થી 100 માં 10.";
+        chip = "કુલ = 25 | સૌથી નાની = 2 | સૌથી મોટી = 97";
+        tip = "યાદ રાખો: '2' એ એકમાત્ર બેકી અવિભાજ્ય સંખ્યા છે!";
+    } else if (mode === "composite") {
+        for (let i = 2; i <= 100; i++) if (!PRIMES.includes(i)) list.push(i);
+        cls = "lit-blue";
+        title = "વિભાજ્ય સંખ્યાઓ";
+        desc = "જેના ૨ થી વધુ અવયવ હોય. 100 માંથી 25 અવિભાજ્ય અને '1' બાદ કરતા 74 વધે.";
+        chip = "કુલ વિભાજ્ય = 74 | સૌથી નાની વિભાજ્ય = 4";
+        tip = "સૌથી નાની વિભાજ્ય સંખ્યા 4 છે અને સૌથી નાની એકી વિભાજ્ય સંખ્યા 9 છે!";
+    } else if (mode === "twin") {
+        list = TWIN_PRIMES; cls = "lit-amber";
+        title = "જોડિયા અવિભાજ્ય";
+        desc = "જે બે અવિભાજ્ય સંખ્યાનો તફાવત 2 હોય: (3,5), (5,7), (11,13), (17,19), (29,31), (41,43), (59,61), (71,73).";
+        chip = "૧ થી ૧૦૦ માં કુલ 8 જોડીઓ";
+        tip = "૧ થી ૧૦૦ માં જોડિયા અવિભાજ્યની કુલ 8 જોડીઓ છે!";
+    } else if (mode === "even") {
+        for (let i = 2; i <= 100; i += 2) list.push(i);
+        cls = "lit-blue";
+        title = "બેકી સંખ્યાઓ";
+        desc = "જેનો છેલ્લો અંક 0, 2, 4, 6 કે 8 હોય. આડી હરોળની પેટર્ન જુઓ!";
+        chip = "કુલ = 50 | સરવાળો = 2550";
+        tip = "પ્રથમ n બેકી સંખ્યાનો સરવાળો = n(n + 1).";
+    } else if (mode === "odd") {
+        for (let i = 1; i <= 99; i += 2) list.push(i);
+        cls = "lit-green";
+        title = "એકી સંખ્યાઓ";
+        desc = "જેનો છેલ્લો અંક 1, 3, 5, 7 કે 9 હોય. આડી હરોળની પેટર્ન જુઓ!";
+        chip = "કુલ = 50 | સરવાળો = 2500";
+        tip = "પ્રથમ n એકી સંખ્યાનો સરવાળો = n² (ખૂબ જ સરળ ટ્રિક!).";
+    } else if (mode === "square") {
+        list = SQUARES; cls = "lit-amber";
+        title = "પૂર્ણવર્ગ સંખ્યાઓ";
+        desc = "1², 2², 3², 4², 5², 6², 7², 8², 9², 10² — દરેકનો અંત 0, 1, 4, 5, 6 કે 9 થી જ થાય!";
+        chip = "કુલ પૂર્ણવર્ગ = 10 (1 થી 100)";
+        tip = "જાદુઈ ટ્રિક: જે સંખ્યાના છેલ્લે 2, 3, 7 કે 8 હોય તે ક્યારેય પૂર્ણવર્ગ ન હોય!";
+    } else if (mode === "cube") {
+        list = CUBES; cls = "lit-prime";
+        title = "પૂર્ણઘન સંખ્યાઓ";
+        desc = "1³ = 1, 2³ = 8, 3³ = 27 અને 4³ = 64.";
+        chip = "કુલ પૂર્ણઘન = 4 (1, 8, 27, 64)";
+        tip = "સંખ્યા 1 અને 64 એવી છે જે પૂર્ણવર્ગ પણ છે અને પૂર્ણઘન પણ (8² = 64 અને 4³ = 64)!";
+    } else if (mode === "triangular") {
+        list = TRIANGULAR; cls = "lit-green";
+        title = "ત્રિકોણીય સંખ્યાઓ";
+        desc = "ક્રમિક સરવાળાથી બનતી સંખ્યાઓ: 1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91.";
+        chip = "કુલ = 13";
+        tip = "કોઈ પણ બે ક્રમિક ત્રિકોણીય સંખ્યાનો સરવાળો હંમેશા પૂર્ણવર્ગ થાય (દા.ત. 3+6=9, 6+10=16)!";
+    }
+
+    for (let i = 1; i <= 100; i++) document.getElementById(`cell-${i}`).classList.add("dim");
+    list.forEach((n, idx) => {
+        animTimers.push(setTimeout(() => {
+            const el = document.getElementById(`cell-${n}`);
+            el.classList.remove("dim");
+            el.classList.add(cls, "pop");
+        }, idx * 22));
+    });
+
+    document.getElementById("magicInfo").innerHTML = `<strong>${title}:</strong> ${desc}<br><span class="highlight-chip">${chip}</span>`;
+    document.getElementById("kidTipBox").innerHTML = `💡 <strong>ખાસ જાણવા જેવું:</strong> ${tip}`;
+}
+
+function showMultiples(m, btn) {
+    resetGrid(true);
+    clearActiveButtons();
+    if (btn) btn.classList.add("active");
+
+    for (let i = 1; i <= 100; i++) document.getElementById(`cell-${i}`).classList.add("dim");
+    const list = [];
+    for (let n = m; n <= 100; n += m) list.push(n);
+
+    list.forEach((n, idx) => {
+        animTimers.push(setTimeout(() => {
+            const el = document.getElementById(`cell-${n}`);
+            el.classList.remove("dim");
+            el.classList.add("lit-blue", "pop");
+        }, idx * 35));
+    });
+
+    const rules = {
+        2: "છેલ્લો અંક 0, 2, 4, 6 કે 8 હોય.",
+        3: "બધા અંકોનો સરવાળો 3 ના ઘડિયામાં આવે.",
+        4: "છેલ્લા ૨ અંક 4 વડે ભગાય.",
+        5: "છેલ્લો અંક 0 કે 5 હોય.",
+        6: "જે 2 અને 3 બંને વડે ભગાય.",
+        7: "7 ના ઘડિયામાં ૧ થી ૧૦૦ માં કુલ 14 સંખ્યાઓ આવે.",
+        8: "છેલ્લા ૩ અંક 8 વડે ભગાય.",
+        9: "અંકોનો સરવાળો 9 થાય — ચાર્ટમાં સીધી ત્રાંસી લાઈન જુઓ!",
+        10: "છેલ્લો અંક 0 હોય.",
+        11: "મુખ્ય વિકર્ણ (11, 22, 33... 99) — બધા અંક સરખા!"
+    };
+
+    document.getElementById("magicInfo").innerHTML = `
+        <strong>${m} ના ઘડિયાની સંખ્યાઓ:</strong> ૧ થી ૧૦૦ માં કુલ <strong>${list.length}</strong> સંખ્યાઓ ${m} વડે નિઃશેષ ભગાય.<br>
+        <span class="highlight-chip">ચાવી: ${rules[m]}</span>
+    `;
+    document.getElementById("kidTipBox").innerHTML = `👀 <strong>પેટર્ન જુઓ:</strong> ${m === 9 || m === 11 ? "9 અને 11 ના ગુણિત ચાર્ટમાં સુંદર ત્રાંસી લાઈન બનાવે છે!" : "ચાર્ટમાં બનતી રંગબેરંગી પેટર્નથી ઘડિયા કાયમ માટે યાદ રહી જાય છે."}`;
+}
+
+function showDigitCount(d, btn) {
+    resetGrid(true);
+    clearActiveButtons();
+    if (btn) btn.classList.add("active");
+
+    for (let i = 1; i <= 100; i++) document.getElementById(`cell-${i}`).classList.add("dim");
+    let totalOccurrences = 0, matchedNumbers = [];
+    const dStr = String(d);
+
+    for (let i = 1; i <= 100; i++) {
+        const countInNum = String(i).split(dStr).length - 1;
+        if (countInNum > 0) {
+            totalOccurrences += countInNum;
+            matchedNumbers.push({ num: i, count: countInNum });
+        }
+    }
+
+    matchedNumbers.forEach((item, idx) => {
+        animTimers.push(setTimeout(() => {
+            const el = document.getElementById(`cell-${item.num}`);
+            el.classList.remove("dim");
+            el.classList.add("lit-amber", "pop");
+            if (item.count > 1) el.innerHTML = `${item.num}<span class="cell-badge">×${item.count}</span>`;
+        }, idx * 45));
+    });
+
+    document.getElementById("magicInfo").innerHTML = `
+        ૧ થી ૧૦૦ લખવામાં અંક <strong>"${d}"</strong> કુલ <strong>${matchedNumbers.length} સંખ્યાઓમાં</strong> આવે છે.<br>
+        <span class="highlight-chip">અંક "${d}" કુલ ${totalOccurrences} વાર લખવો પડે!</span>
+    `;
+    document.getElementById("kidTipBox").innerHTML = `🏆 <strong>યાદ રાખો:</strong> ૧ થી ૧૦૦ માં <strong>0 = ૧૧ વાર</strong>, <strong>1 = ૨૧ વાર</strong> અને <strong>2 થી 9 દરેક = ૨૦ વાર</strong> આવે છે!`;
+}
+
+function inspectNumber(n) {
+    document.querySelectorAll(".num-cell.selected").forEach(c => c.classList.remove("selected"));
+    document.getElementById(`cell-${n}`).classList.add("selected");
+
+    const factors = [];
+    for (let i = 1; i <= n; i++) if (n % i === 0) factors.push(i);
+    const typeLabel = n === 1 ? "વિશિષ્ટ (તટસ્થ)" : (PRIMES.includes(n) ? "અવિભાજ્ય સંખ્યા" : "વિભાજ્ય સંખ્યા");
+    const parity = n % 2 === 0 ? "બેકી" : "એકી";
+
+    document.getElementById("inspNum").innerText = n;
+    document.getElementById("inspDetails").innerHTML = `
+        <strong>સંખ્યા ${n}:</strong> ${typeLabel} | ${parity} સંખ્યા<br>
+        <strong>અવયવો (${factors.length}):</strong> ${factors.join(", ")} | <strong>વર્ગ:</strong> ${n*n} | <strong>ઘન:</strong> ${n*n*n}
+    `;
+}
+
+window.addEventListener("online", updateNetworkUI);
+window.addEventListener("offline", updateNetworkUI);
+
+window.addEventListener("DOMContentLoaded", () => {
+    updateNetworkUI();
+    const saved = localStorage.getItem("kids_portal_student");
+    if (!saved) { window.location.href = "index.html"; return; }
+    try {
+        const stu = JSON.parse(saved);
+        document.getElementById("stuPill").innerText = (stu.avatar || "🦁") + " " + (stu.firstName || stu.fullName || "વિદ્યાર્થી");
+    } catch (e) { window.location.href = "index.html"; return; }
+
+    if (localStorage.getItem("magic_maths_theme") === "dark") {
+        document.body.classList.add("dark-mode");
+        document.getElementById("themeBtn").innerText = "☀️ લાઈટ";
+    }
+    buildGrid();
+    inspectNumber(2);
+});
+</script>
+</body>
+</html>
